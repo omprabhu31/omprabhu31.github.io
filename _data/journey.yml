@@ -51,4 +51,4 @@
   title: "B.Tech + M.Tech, Mechanical Engineering"
   place: "IIT Bombay"
   url: "https://www.me.iitb.ac.in/"
-  text: "Dipped my toes into AI, with courses in machine learning, deep learning and statistics. For my thesis, I trained a simulated self-driving car to follow a path and avoid obstacles."
+  text: "Dipped my toes into AI, with courses in machine learning, deep learning and statistics. For my thesis, I trained a simulated self-driving car with a path planning and obstacle avoidance objective."
