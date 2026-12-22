@@ -2,7 +2,6 @@
 layout: page
 title: Contact 
 permalink: /contact/
-feature-img: "assets/img/sample_feature_img.png"
 hide: true
 ---
 

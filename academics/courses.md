@@ -2,7 +2,6 @@
 layout: page
 title: Courses
 permalink: /academics/courses/
-feature-img: "assets/img/sample_feature_img_2.png"
 hide: true
 ---
 

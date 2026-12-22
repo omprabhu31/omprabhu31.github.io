@@ -1,111 +1,50 @@
-// Typography
-$font-family-main: 'Source Sans Pro', Helvetica, Arial, sans-serif !default;
-$font-family-headings: 'Source Sans Pro', Helvetica, Arial, sans-serif !default;
-$font-size: 1.10em !default;
+// Typography (the font is loaded through google_fonts in _config.yml)
+$font-family-main: 'Hanken Grotesk', Verdana, sans-serif !default;
+$font-size: 1.0625rem !default;
+$line-height: 1.6 !default;
 
-// Padding
-$padding-large: 20% !default;
-$padding-small: 5% !default;
-$padding-x-small: 3% !default;
+// Layout
+$column-width: 46rem !default;   // everything lines up to this one column
+$label-width: 9.5rem !default;   // section names on the home page
+$gutter: 1.25rem !default;       // space at the screen edges
+$radius: 0.4rem !default;
+$breakpoint: 760px !default;     // below this: phone layout
 
-// Brand colours
-$brand-color: #333 !default;
-$background-color: #333 !default;
-$border-color: rgba(0, 0, 0, 0.1) !default; // rgba recommended if using feature images
-
-// Typography colours
-$text-color: #FFFFFF !default;
-$link-color: #1ABC9C !default;
-$selection-color: #D4D4D4 !default; // visible when highlighting text
-
-// Tags color
-$tags-color: #FFF !default;
-
-// Career timeline (About page); study entries use $link-color
-$journey-work-color: #FFD166 !default;
-$journey-award-color: #FF9EAA !default;
-
-//Search color
-$search-color: #999 !default;
-
-// Header colours
-$header-link-color: #FFF !default;
-
-// Feature image for articles
-$feature-image-text-color: #fff !default;
-$feature-image-size: cover !default; // options include "cover", "contain", "auto"
-
-// Header description box
-$header-desc-background-color: #000 !default;
-$header-desc-text-color: #FFF !default;
-$header-desc-link-color: #FFF !default;
-
-/* Navbar container */
-.navbar {
-  overflow: hidden;
-  background-color: #333;
-  font-family: Arial;
+// Colours. Every colour used on the site is set here, once for light and once for dark, and used
+// as var(--name). They come from the home page photo: sky and cloud outside, dark cabin inside.
+@mixin light-colours {
+  color-scheme: light;
+  --background: #f3f8fa;
+  --surface: #e4eef2;
+  --border: #c6d6dd;
+  --text: #11132d;
+  --muted: #525a75;
+  --link: #14607f;
+  --selection: #b9dde7;
+  --journey-work: #855600;   // career timeline (About page); study entries use --link
+  --journey-award: #a62f4d;
+}
+@mixin dark-colours {
+  color-scheme: dark;
+  --background: #070819;
+  --surface: #13152c;
+  --border: #2c3050;
+  --text: #e2e9ee;
+  --muted: #9aa4bb;
+  --link: #87c2d0;
+  --selection: #2b4a63;
+  --journey-work: #ffd166;
+  --journey-award: #ff9eaa;
 }
 
-/* Links inside the navbar */
-.navbar a {
-  float: left;
-  font-size: 16px;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-}
+// Start lights on the light/dark switch (_includes/header.html), the same in both themes
+$lights-panel: #0b0c14 !default;
+$lights-off: #3a3d4d !default;
+$lights-on: #ff2a1f !default;
 
-/* The dropdown container */
-.dropdown {
-  float: left;
-  overflow: hidden;
+// Follow the device setting unless the visitor used the switch, which sets data-theme on <html>
+:root { @include light-colours; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { @include dark-colours; }
 }
-
-/* Dropdown button */
-.dropdown .dropbtn {
-  font-size: 16px;
-  border: none;
-  outline: none;
-  color: white;
-  padding: 14px 16px;
-  background-color: inherit;
-  font-family: inherit; /* Important for vertical align on mobile phones */
-  margin: 0; /* Important for vertical align on mobile phones */
-}
-
-/* Add a red background color to navbar links on hover */
-.navbar a:hover, .dropdown:hover .dropbtn {
-  background-color: red;
-}
-
-/* Dropdown content (hidden by default) */
-.dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
-}
-
-/* Links inside the dropdown */
-.dropdown-content a {
-  float: none;
-  color: black;
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-  text-align: left;
-}
-
-/* Add a grey background color to dropdown links on hover */
-.dropdown-content a:hover {
-  background-color: #ddd;
-}
-
-/* Show the dropdown menu on hover */
-.dropdown:hover .dropdown-content {
-  display: block;
-}
+:root[data-theme='dark'] { @include dark-colours; }

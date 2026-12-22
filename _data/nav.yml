@@ -1,0 +1,31 @@
+# Links in the header menu (_includes/header.html), in order.
+# An entry with `links` becomes a drop-down; otherwise give it a `url`.
+- title: About
+  url: /about/
+
+- title: Academics
+  links:
+    - title: Courses
+      url: /academics/courses/
+    - title: Notes
+      url: /academics/notes/
+
+- title: Gamedev # served from the separate omprabhu31/gamedev repo
+  links:
+    - title: Home
+      url: /gamedev/
+    - title: Courses
+      url: /gamedev/courses/
+    - title: Projects
+      url: /gamedev/projects/
+    - title: Art & Animation
+      url: /gamedev/art/
+
+- title: Side Quests
+  url: /blog/
+
+- title: Contact
+  url: /contact/
+
+- title: Resume
+  url: /resume.pdf

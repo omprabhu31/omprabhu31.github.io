@@ -5,7 +5,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 ## Project overview
 
 - Om Prabhu's personal website, served at https://omprabhu31.github.io/.
-- A **Jekyll** site built and hosted by **GitHub Pages** (`github-pages` gem), using a lightly modified [Type Theme](https://github.com/rohanchandra/type-theme/).
+- A **Jekyll** site built and hosted by **GitHub Pages** (`github-pages` gem), using a heavily modified [Type Theme](https://github.com/rohanchandra/type-theme/).
 - **Pushing to `master` deploys the live site** within a few minutes.
 - Remote: `origin` → `https://github.com/omprabhu31/omprabhu31.github.io`.
 - `/gamedev/…` pages are **not** in this repo. They're served from the separate `omprabhu31/gamedev` repo (a GitHub Pages project site on the same domain).
@@ -16,16 +16,17 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | --- | --- |
 | `_config.yml` | Site config: title, nav/social settings, KaTeX toggle, pagination, plugins, `exclude` list |
 | `_layouts/` | Page templates (`default`, `home`, `page`, `post`, `blog`, `tags`) |
-| `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`) |
-| `_sass/` | Theme styles; colours/fonts/spacing live in `_sass/base/_variables.scss` |
-| `assets/` | `css/main.scss` (Sass entry point), `img/` (feature images, avatar), `js/` (KaTeX init, search) |
+| `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`, `journey-timeline`, `journey-recent`, `visitor-counter`) |
+| `_sass/` | Theme styles; colours (light and dark), fonts, column width and breakpoint live in `_sass/base/_variables.scss` |
+| `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus and the F1 start-lights light/dark switch, KaTeX init, search) |
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
-| `index.md` | Home page (`layout: home`) with the main link list |
+| `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
 | `about.md`, `blog.md`, `contact.md` | Top-level pages |
-| `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`). Keep it in step with the CV |
+| `_data/nav.yml` | Header menu links and drop-downs, in order |
+| `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`) and "Lately" on the home page (newest 4, `_includes/journey-recent.html`). Keep it in step with the CV |
 | `academics/courses.md` | Course list, grouped by semester |
 | `academics/notes/` | Course notes: one folder per course (LaTeX source + compiled PDF + figures), indexed by `notes.md` |
-| `resume.pdf` | Current resume (linked from the nav in `_layouts/default.html` and from `index.md`). Built from `_resume/`, don't edit by hand |
+| `resume.pdf` | Current resume (linked from `_data/nav.yml` and from `index.md`). Built from `_resume/`, don't edit by hand |
 | `_resume/` | CV LaTeX source (`main.tex`, `developercv.cls`, images) plus `build.sh`, which builds it into `resume.pdf`. **Gitignored, local only** |
 | `changelog.md` | Credits for edits suggested by others (`/changelog/`, linked from `index.md`) |
 | `_scripts/` | Repo tooling, not published (Jekyll skips `_`-prefixed folders). `check_links.py` is the link checker |
@@ -39,18 +40,17 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
   layout: page
   title: Page Title
   permalink: /section/page-name/
-  feature-img: "assets/img/sample_feature_img_2.png"
   hide: true
   ---
   ```
-- The header nav lists every page that has a `title` and **doesn't** set `hide: true`. Set `hide: true` unless the page should be in the top nav, and leave existing pages' `hide` values alone unless asked.
+- The header menu comes from `_data/nav.yml`; add a page there if it should be in the menu. `hide: true` in front matter is left over from the old menu and does nothing.
 - Always set an explicit `permalink` with a trailing slash.
 - Use `{{ site.baseurl }}` / `relative_url` in templates for internal links. In Markdown content, root-relative links (`/academics/courses/`) match existing style.
 - Content mixes Markdown and inline HTML (`<h3>`, `<ul><li>`, `<center>`). Follow the style of the file you're editing.
 - Website copy should always read well to an average person: short sentences, plain words, no unexplained jargon (user instruction, 2026-12-22).
 
 ### Blog posts
-- `_posts/YYYY-MM-DD-slug.md`, with `layout: post`, `title`, and optionally `tags` and `feature-img`.
+- `_posts/YYYY-MM-DD-slug.md`, with `layout: post`, `title`, and optionally `tags`.
 
 ### Courses page (`academics/courses.md`)
 - Add new semesters below the latest one: `<h4>Semester N (Season YYYY)</h4>` followed by a `<ul>` of `<li><a href="...">CODE - Course Name</a></li>`.
@@ -67,7 +67,8 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 - Commit only `resume.pdf` (a small change, straight to `master`).
 
 ### Styling
-- Change theme colours, fonts and spacing in `_sass/base/_variables.scss`, not with one-off inline styles. Maths uses KaTeX (`katex: true` in `_config.yml`).
+- Change theme colours, fonts and spacing in `_sass/base/_variables.scss`, not with one-off inline styles. Every colour is a CSS variable (`var(--text)` etc.) defined once for light and once for dark; never hard-code a colour elsewhere, and check changes in both themes and at phone width.
+- The gamedev site (`omprabhu31/gamedev`) carries copies of the layouts, header, styles and `site.js`. When you change those here, make the same change there. Maths uses KaTeX (`katex: true` in `_config.yml`).
 
 ### Assets and file naming
 - Site images go in `assets/img/`; files belonging to a course's notes go in `academics/notes/<course>/`.
