@@ -1,3 +1,5 @@
+$menu-motion: 0.2s ease-out;
+
 .site-header a,
 .site-header button { color: var(--text); }
 .site-header .theme-toggle:hover { color: var(--link); }
@@ -59,7 +61,9 @@
     border: solid currentColor;
     border-width: 0 1.5px 1.5px 0;
     transform: translateY(-0.2em) rotate(45deg);
+    transition: transform $menu-motion;
   }
+  > button[aria-expanded='true']::after { transform: rotate(225deg); }
   > button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
@@ -86,12 +90,15 @@
 }
 .no-js .theme-toggle, .no-js .menu-button { display: none; }
 
-// Wide screens: groups open as a panel under their button
+// Wide screens: groups open as a panel under their button, on hover or click (assets/js/site.js)
 @media (min-width: $breakpoint) {
   .menu-button { display: none; }
 
   .nav-group__links {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: transform $menu-motion, opacity $menu-motion, visibility $menu-motion;
     position: absolute;
     top: calc(100% + 0.6rem);
     left: -1rem;
@@ -104,11 +111,24 @@
 
     .site-nav & { padding: 0.4rem 0; }
     a { display: block; padding: 0.35rem 1rem; }
+    // Fills the gap under the button, so the mouse never leaves the menu on its way down
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      height: 0.7rem;
+    }
   }
-  [aria-expanded='true'] + .nav-group__links { display: block; }
   // Without JavaScript the buttons can't open anything, so use hover and focus
+  [aria-expanded='true'] + .nav-group__links,
   .no-js .nav-group:hover .nav-group__links,
-  .no-js .nav-group:focus-within .nav-group__links { display: block; top: 100%; }
+  .no-js .nav-group:focus-within .nav-group__links {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 // Phones: one Menu button that shows everything, with the groups already open
@@ -119,6 +139,7 @@
     padding: 0.5rem 0;
 
     &[aria-expanded='false'] + .site-nav { display: none; }
+    &[aria-expanded='true'] + .site-nav { animation: menu-in $menu-motion; }
   }
   .no-js .menu-button + .site-nav { display: block; }
   .no-js .site-header { flex-wrap: wrap; }
@@ -147,4 +168,14 @@
     color: var(--muted);
     &::after { display: none; }
   }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-group > button::after,
+  .nav-group .nav-group__links { transition: none; }
+  .menu-button[aria-expanded='true'] + .site-nav { animation: none; }
 }

@@ -107,13 +107,42 @@
   }
 
   menuButton.addEventListener('click', function () { setOpen(menuButton, !isOpen(menuButton)); });
+
+  // With a mouse, groups also open on hover. The short waits stop them flashing open as the mouse
+  // passes by, or closing when it slips off for a moment.
+  var OPEN_WAIT = 60, CLOSE_WAIT = 200; // ms
+  var hovered = null, hoverTimer = null;
+
   groupButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      closeGroups(button);
-      setOpen(button, !isOpen(button));
+    var group = button.parentNode;
+    group.addEventListener('pointerenter', function (e) {
+      // On phones the groups are always open inside the Menu panel
+      if (e.pointerType !== 'mouse' || menuButton.offsetParent) return;
+      hovered = button;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () {
+        closeGroups(button);
+        setOpen(button, true);
+      }, OPEN_WAIT);
     });
-    button.parentNode.addEventListener('focusout', function (e) {
-      if (e.relatedTarget && !button.parentNode.contains(e.relatedTarget)) setOpen(button, false);
+    group.addEventListener('pointerleave', function () {
+      if (hovered !== button) return;
+      hovered = null;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () {
+        // Leave a menu open while the keyboard is on one of its links
+        var focused = document.activeElement.closest('.nav-group__links');
+        closeGroups(focused && focused.previousElementSibling);
+      }, CLOSE_WAIT);
+    });
+    button.addEventListener('click', function (e) {
+      clearTimeout(hoverTimer);
+      closeGroups(button);
+      // Hovering has already opened it, so a mouse click shouldn't shut it again. Keyboard "clicks" have detail 0.
+      setOpen(button, (hovered === button && e.detail > 0) || !isOpen(button));
+    });
+    group.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !group.contains(e.relatedTarget)) setOpen(button, false);
     });
   });
   document.addEventListener('click', function (e) {
@@ -123,6 +152,10 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var openButton = groupButtons.filter(isOpen)[0] || (isOpen(menuButton) ? menuButton : null);
-    if (openButton) { setOpen(openButton, false); openButton.focus(); }
+    clearTimeout(hoverTimer);
+    if (!openButton) return;
+    // Don't pull the keyboard here from elsewhere just because the mouse was over a menu
+    if (openButton.parentNode.contains(document.activeElement)) openButton.focus();
+    setOpen(openButton, false);
   });
 })();
