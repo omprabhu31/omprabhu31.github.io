@@ -115,6 +115,7 @@ If unsure, treat it as the larger category. If the user has a non-`master` branc
 6. Merging:
    - Verified "bigger" branch: `git checkout master && git pull --rebase && git merge --no-ff feature/<name> && git push`.
    - User-approved "major" PR: `gh pr merge <number> --merge --admin --delete-branch`. `master` requires one approving review and the user can't approve their own PR; their explicit "merge it" in chat is the review. Never use `--admin` without it.
+   - Matching PRs in the gamedev repo (`omprabhu31/gamedev`) work the same way: its `master` has the same review rule, and the user's "merge it" covers both repos and allows `--admin` there too (user instruction, 2026-12-22). Merge the main site first.
 7. **After every merge into `master`** (however it happened): delete the feature branch locally and on GitHub, switch to `master`, `git pull --rebase`, then `git fetch --prune`. Only delete branches you created; leave others (e.g. `test-deployment`) alone.
 8. If the build or link check fails, fix it before committing to `master`. If you can't fix it, don't commit or push to `master`; report the problem instead.
 
