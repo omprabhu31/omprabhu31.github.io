@@ -18,7 +18,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | `_layouts/` | Page templates (`default`, `home`, `page`, `post`, `blog`, `tags`) |
 | `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`, `journey-timeline`, `journey-recent`, `visitor-counter`) |
 | `_sass/` | Theme styles; colours (light and dark), fonts, column width and breakpoint live in `_sass/base/_variables.scss` |
-| `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start; KaTeX init, search) |
+| `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start, generated in code - never add F1's own recordings, its rules don't allow copying them; KaTeX init, search) |
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
 | `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
 | `about.md`, `blog.md`, `contact.md` | Top-level pages |
