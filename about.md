@@ -21,4 +21,4 @@ Here's a sneak peek from my Steam art gallery:
 <img src="/assets/img/house.jpg" alt="What Remains of Edith Finch">
 </div>
 
-Apart from playing games, I listen to music (like seriously, a lot of it). Here is my [Favourites](https://open.spotify.com/playlist/71jTfHYeJXhq0u1iFzOzkI?si=SnhE73jDTbCbBvR3R2hOOg) playlist on Spotify. That's it for now, more in my later blog posts. Adiós amigos, stay safe!
+Apart from playing games, I listen to music (like seriously, a lot of it). Here is my [life mantra](https://music.apple.com/in/playlist/life-mantra/pl.u-AkAmPpefxe6rMqG) playlist on Apple Music. That's it for now, more in my later blog posts. Adiós amigos, stay safe!
