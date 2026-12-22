@@ -18,10 +18,11 @@
     syncToggle();
   }
 
-  // Going dark plays a Formula 1 start, in the order and timing of the FIA's procedure: all lights
-  // off, one more pair of reds each second, a random hold of 0.2 to 3 seconds, then lights out.
+  // Going dark plays a Formula 1 start, in the order of the FIA's procedure: all lights off, one more
+  // pair of reds at a time, a random hold, then lights out. It runs about 1.4 times as fast as
+  // the real one, which takes 1 second per pair and holds for 0.2 to 3 seconds.
   // Using the switch again, or pressing Escape, skips to the end. Going back to light is instant.
-  var ONE_SECOND = 1000;
+  var STEP = 700, HOLD_MIN = 140, HOLD_MAX = 2100; // ms
   var gantry = null, units = [], timer = null, retract = null;
 
   function buildGantry() {
@@ -43,9 +44,9 @@
       units[lit].classList.add('is-lit');
       lit += 1;
       timer = lit < units.length
-        ? setTimeout(next, ONE_SECOND)
-        : setTimeout(lightsOut, 200 + Math.random() * 2800);
-    }, ONE_SECOND);
+        ? setTimeout(next, STEP)
+        : setTimeout(lightsOut, HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN));
+    }, STEP);
   }
   function lightsOut() {
     clearTimeout(timer);
