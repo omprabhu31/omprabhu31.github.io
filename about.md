@@ -10,7 +10,7 @@ Seems like you wanna know more about me (wink wink)! For starters, my name is Om
 
 {% include journey-timeline.html %}
 
-I love playing video games (any genre, but I prefer story rich stuff the most). I honestly believe that video games are the best form of entertainment (more about that sometime later), and personally they help refresh my mind and concentrate on other slightly boring stuff. Some of my favourite titles are the <a href="https://en.wikipedia.org/wiki/Red_Dead_Redemption"><i>Red Dead Redemption</i></a> series, <a href="https://store.steampowered.com/app/319630/"><i>Life is Strange</i></a>, the <a href="https://en.wikipedia.org/wiki/Super_Mario"><i>Super Mario</i></a> series and <a href="https://ducky-dev.itch.io/kyle-is-famous"><i>Kyle is Famous</i></a>. I also love platformers (and I also suck at platformers ;-;). On a side note, I've also taken a set of online courses in Game Design and Development.
+I love playing video games (any genre, but I prefer story rich stuff the most). I honestly believe that video games are the best form of entertainment (more about that sometime later), and they help me switch off. Some of my favourite titles are the <a href="https://en.wikipedia.org/wiki/Red_Dead_Redemption"><i>Red Dead Redemption</i></a> series, <a href="https://store.steampowered.com/app/319630/"><i>Life is Strange</i></a>, the <a href="https://en.wikipedia.org/wiki/Super_Mario"><i>Super Mario</i></a> series and <a href="https://ducky-dev.itch.io/kyle-is-famous"><i>Kyle is Famous</i></a>. I also love platformers (and I also suck at platformers ;-;). On a side note, I've also taken a set of online courses in Game Design and Development.
 
 Here's a sneak peek from my Steam art gallery:
 
