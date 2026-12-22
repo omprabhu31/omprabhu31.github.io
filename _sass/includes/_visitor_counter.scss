@@ -2,20 +2,24 @@
 .arcade-counter {
   font-family: 'Press Start 2P', monospace;
   text-align: center;
-  margin: 1.5em 0 1em;
+  margin: 0 0 1em;
+  padding: 1.6em 1em;
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  background: #070819; // an arcade screen stays dark in both themes
   line-height: 1.4;
 
   &__caption {
     font-size: 0.7em;
     letter-spacing: 0.2em;
-    color: lighten($link-color, 30%);
+    color: #a4ecdf;
   }
 
   &__score {
     font-size: 1.9em;
     margin: 0.45em 0;
-    color: $text-color;
-    text-shadow: 0 0 10px $link-color, 0 0 2px $link-color;
+    color: #fff;
+    text-shadow: 0 0 10px #1abc9c, 0 0 2px #1abc9c;
     font-variant-numeric: tabular-nums;
   }
 

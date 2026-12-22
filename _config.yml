@@ -11,13 +11,10 @@ theme_settings:
   favicon: favicon.ico
   description: "Om Prabhu's personal website, with academic notes, projects and writing"
 
-#  Header and footer text
-  header_text: >
-     <p><h1>Home</h1></p>
-  header_text_feature_image: assets/img/sample_feature_img.png
+  # Footer text
   footer_text: >
-    <span class="copyleft" role="img" aria-label="Copyleft">©</span> 2026. All lefts reserved · Powered by <a href="https://pages.github.com/">Github Pages</a> and <a href="https://jekyllrb.com/">Jekyll</a> with <a href="https://github.com/rohanchandra/type-theme/">Type Theme</a>
-    <center><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1cNYSMjQDIuQBHMxn0FZAlslGAcqdmh1BdeW-A7CotFF6yQ/viewform">Anonymous message</a></center>
+    <p><span class="copyleft" role="img" aria-label="Copyleft">©</span> 2026. All lefts reserved · Powered by <a href="https://pages.github.com/">Github Pages</a> and <a href="https://jekyllrb.com/">Jekyll</a> with <a href="https://github.com/rohanchandra/type-theme/">Type Theme</a></p>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1cNYSMjQDIuQBHMxn0FZAlslGAcqdmh1BdeW-A7CotFF6yQ/viewform">Anonymous message</a></p>
 
   # Icons
   email_address: prabhu.om@icloud.com
@@ -50,7 +47,7 @@ theme_settings:
 
   # Colours, typography and padding
   # Open the "_sass > base" folder, and open "_variables.scss"
-  google_fonts: "Source+Sans+Pro:400,700,700italic,400italic"
+  google_fonts: "Hanken+Grotesk:ital,wght@0,400;0,700;1,400;1,700"
 
   # Post navigation
   post_navigation: false

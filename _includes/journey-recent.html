@@ -1,0 +1,9 @@
+{% comment %}
+  Short career list for the home page: the newest entries from _data/journey.yml.
+  Usage: {% raw %}{% include journey-recent.html limit=4 %}{% endraw %}. Styles: _sass/layouts/_index.scss.
+{% endcomment %}
+<ul class="recent">
+{% for item in site.data.journey limit: include.limit %}
+  <li><span class="recent__title">{{ item.title }}, <a href="{{ item.url }}">{{ item.place }}</a></span> <span class="recent__dates">{{ item.dates }}</span></li>
+{% endfor %}
+</ul>

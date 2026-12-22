@@ -5,6 +5,17 @@
 		content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.theme_settings.description }}{% endif %}">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+	<meta name="color-scheme" content="light dark">
+
+	<!-- Apply the saved light/dark choice before anything is drawn, so the page doesn't flash -->
+	<script>
+		document.documentElement.classList.remove('no-js');
+		try {
+			var theme = localStorage.getItem('theme');
+			if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+		} catch (e) {}
+	</script>
+
 	<!-- CSS -->
 	<link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -24,8 +35,7 @@
 
 	<!-- Google Fonts -->
 	{% if site.theme_settings.google_fonts %}
-	<link href="//fonts.googleapis.com/css?family={{ site.theme_settings.google_fonts }}" rel="stylesheet"
-		type="text/css">
+	<link href="https://fonts.googleapis.com/css2?family={{ site.theme_settings.google_fonts }}&display=swap" rel="stylesheet">
 	{% endif %}
 
 	<!-- KaTeX -->

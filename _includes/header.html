@@ -1,49 +1,43 @@
+{% comment %} Menu links: _data/nav.yml. Behaviour: assets/js/site.js. Styles: _sass/includes/_header.scss.
+  Menu links are used as written, not through relative_url, because the gamedev repo (served under /gamedev/)
+  has a copy of this file and links back to pages here. {% endcomment %}
+{% assign here = page.url | relative_url %}
 <header class="site-header">
-	<div class="branding">
-		{% if site.theme_settings.gravatar %}
-		<a href="{{ site.baseurl }}/">
-			<img class="avatar" src="https://secure.gravatar.com/avatar/{{ site.theme_settings.gravatar }}?s=100" alt=""/>
-		</a>
-		{% elsif site.theme_settings.avatar %}
-		<a href="{{ site.baseurl }}/">
-			<img class="avatar" src="{{ site.baseurl }}/{{ site.theme_settings.avatar }}" alt=""/>
-		</a>
-		{% endif %}
-		<h1 class="site-title">
-			<a href="{{ site.baseurl }}/">{{ site.theme_settings.title }}</a>
-		</h1>
-	</div>
-	<nav class="site-nav">
-		<ul>
-			{% if site.theme_settings.site_navigation_sort %}
-				{% assign site_pages = site.pages | sort: site.theme_settings.site_navigation_sort %}
-			{% else %}
-				{% assign site_pages = site.pages %}
-			{% endif %}
-			{% for page in site_pages %}
-			{% if page.title and page.hide != true %}
-			<li>
-				<a class="page-link" href="{{ page.url | relative_url }}">
-					{{ page.title }}
-				</a>
-			</li>
-			{% endif %}
-			{% endfor %}
-			<!-- Social icons from Font Awesome, if enabled  -->
-			{% include icons.html %}
+  <a class="site-title" href="/"{% if here == "/" %} aria-current="page"{% endif %}>{{ site.theme_settings.title }}</a>
 
-            <!-- Search bar -->
-            {% if site.theme_settings.search %}
-            <li>
-            <form action="{{ site.baseurl }}/search.html" method="get">
-                <input type="text" id="search-box" name="query" placeholder="Search" class="">
-                <button type="submit" class="">
-                    <i class="fa fa-fw fa-search"></i>
-                </button>
-            </form>
-            </li>
-            {% endif %}
-		</ul>
-	</nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <ul>
+      {% for item in site.data.nav %}
+      {% if item.links %}
+      <li class="nav-group">
+        <button type="button" aria-expanded="false" aria-controls="nav-{{ item.title | slugify }}">{{ item.title }}</button>
+        <ul class="nav-group__links" id="nav-{{ item.title | slugify }}">
+          {% for link in item.links %}
+          <li><a href="{{ link.url }}"{% if here == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% else %}
+      <li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+      {% endif %}
+      {% endfor %}
+      {% if site.theme_settings.search %}
+      <li>
+        <form action="{{ "/search.html" | relative_url }}" method="get">
+          <input type="search" name="query" placeholder="Search" aria-label="Search">
+        </form>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <!-- Light/dark switch: styled like Formula 1 start lights. Five red lights are on in light mode;
+       it's "lights out" in dark mode. The moon/sun says what it does. -->
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch between light and dark">
+    <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span class="start-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
 </header>

@@ -5,7 +5,7 @@ $journey-dot: 14px;
   list-style: none;
   position: relative;
   margin: 2em 0;
-  text-align: left; // the body is justified, which leaves big gaps in narrow cards
+  padding: 0;
 
   // The line itself
   &::before {
@@ -15,12 +15,13 @@ $journey-dot: 14px;
     bottom: 0;
     left: $journey-dot / 2 - 1px;
     width: 2px;
-    background: rgba($text-color, .25);
+    background: var(--border);
   }
 
   &__item {
-    --journey-color: #{$link-color};
+    --journey-color: var(--link);
     position: relative;
+    margin-bottom: 0;
     padding: 0 0 1.25em 2.2em;
 
     &:last-child { padding-bottom: 0; }
@@ -31,16 +32,15 @@ $journey-dot: 14px;
       position: absolute;
       left: 0;
       top: 1.1em;
-      box-sizing: border-box; // the global `*` rule doesn't reach pseudo-elements
       width: $journey-dot;
       height: $journey-dot;
       border: 2px solid var(--journey-color);
       border-radius: 50%;
-      background: $background-color;
+      background: var(--background);
     }
 
-    &--work { --journey-color: #{$journey-work-color}; }
-    &--award { --journey-color: #{$journey-award-color}; }
+    &--work { --journey-color: var(--journey-work); }
+    &--award { --journey-color: var(--journey-award); }
 
     &--current::before {
       background: var(--journey-color);
@@ -52,7 +52,7 @@ $journey-dot: 14px;
     padding: .8em 1em;
     border-left: 3px solid var(--journey-color);
     border-radius: .3em;
-    background: rgba($text-color, .06);
+    background: var(--surface);
     line-height: 1.4;
   }
 
@@ -66,12 +66,12 @@ $journey-dot: 14px;
     text-transform: uppercase;
   }
 
-  &__dates { color: rgba($text-color, .75); white-space: nowrap; }
+  &__dates { color: var(--muted); white-space: nowrap; }
   &__title { margin-top: .2em; font-size: 1.1em; font-weight: bold; }
   &__text { margin-top: .4em; font-size: .95em; }
 
   // Wide screens: line in the middle, study on the left, work and awards on the right
-  @media (min-width: 1001px) {
+  @media (min-width: $breakpoint) {
     &::before { left: calc(50% - 1px); }
 
     &__item {
