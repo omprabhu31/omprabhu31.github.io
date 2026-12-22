@@ -1,141 +1,172 @@
-// Sound for the Formula 1 start (assets/js/site.js): a beep for each pair of lights, engines
-// revving up on the grid, then the cars pulling away at lights out. Everything is generated here
-// with the Web Audio API, so there are no audio files to load.
+// Sound for the Formula 1 start (assets/js/site.js): a standing start. Cars wait on the grid while
+// the lights come on, then pull away at lights out. Each pair of lights has a soft thump and tone,
+// like the TV coverage.
+// F1 doesn't allow its audio to be copied, so there are no recordings here. It's all generated with
+// the Web Audio API, following revs, pitches and timings measured from real starts.
+// Visitors who click the switch aren't expecting a sound, so it fades in and stays fairly quiet.
 //
-// createStartSound(ctx) returns { light, launch, stop }. Times are in seconds on ctx's clock.
+// createStartSound(ctx) starts the engines and returns { light, launch, stop, LAUNCH_LENGTH }.
+// Times are in seconds on ctx's clock.
 window.createStartSound = function (ctx) {
   var VOLUME = 0.3;
-  var CARS = [ // pitch differs a little between cars; pan is left (-1) to right (1)
-    { tune: 1.00, pan: -0.5, level: 1.0, delay: 0.00 },
-    { tune: 1.04, pan: 0.45, level: 0.8, delay: 0.09 },
-    { tune: 0.95, pan: 0.05, level: 0.7, delay: 0.17 }
-  ];
-  // A V6 fires three times per turn, so revs / 20 gives the pitch in Hz: 200 is 4,000 rpm, 550 is 11,000
-  var IDLE = 200, GRID = 500, TOP = 590, AFTER_SHIFT = 430;
-  var LAUNCH_LENGTH = 3;
+  var FADE_IN = 2.5;
+  var LAUNCH_LENGTH = 4.5;
 
-  var out = ctx.createGain();
-  var limiter = ctx.createDynamicsCompressor();
+  // Engine pitch, as cylinder firings per second. A V6 fires three times per turn, so revs = pitch * 20
+  var WAITING = 485, READY = 550, RELEASE = 205;
+  var CARS = [ // delay is the driver's reaction; pan is left (-1) to right (1)
+    { tune: 1.00, level: 1.00, pan: -0.1, delay: 0.00 },
+    { tune: 1.03, level: 0.45, pan: 0.55, delay: 0.07 },
+    { tune: 0.97, level: 0.40, pan: -0.6, delay: 0.13 },
+    { tune: 1.015, level: 0.30, pan: 0.3, delay: 0.21 }
+  ];
+
+  // How loud each part of the engine note is, in dB, at 1/6, 2/6, 3/6... of the firing pitch: held on
+  // the grid, then pulling away
+  var GRID_NOTE = [-25, -23, -2, -18, -24, -14, -20, -14, 0, -5, -18, -11, -16, -25, -26, -27, -34, -30, -20, -32,
+    -25, -21, -24, -26, -28, -34, -36, -29, -28, -28];
+  var PULL_NOTE = [-31, -22, -4, -14, -24, -3, -19, -17, 0, -15, -19, -9, -16, -17, -2, -19, -22, -12, -21, -25,
+    -18, -25, -26, -20, -29, -28, -24, -30, -32, -30];
+
+  var begin = ctx.currentTime;
+  var out = ctx.createGain(), limiter = ctx.createDynamicsCompressor();
   out.gain.value = VOLUME;
   out.connect(limiter);
   limiter.connect(ctx.destination);
 
-  // Rough edges for the engine tone
-  var curve = new Float32Array(1024);
-  for (var i = 0; i < curve.length; i++) curve[i] = Math.tanh(3 * (i / 511.5 - 1));
-
-  var noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-  var samples = noise.getChannelData(0);
-  for (var j = 0; j < samples.length; j++) samples[j] = Math.random() * 2 - 1;
+  function noise(seconds, shape) {
+    var buffer = ctx.createBuffer(1, ctx.sampleRate * seconds, ctx.sampleRate), data = buffer.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (shape ? shape(i / data.length) : 1);
+    return buffer;
+  }
+  var hissing = noise(2);
 
   var sources = [];
   function start(source, when) { source.start(when); sources.push(source); return source; }
-
-  var begin = ctx.currentTime;
-  var engines = CARS.map(function (car) {
-    var pitch = ctx.createConstantSource(); // drives every part of this engine together
-    pitch.offset.setValueAtTime(IDLE * car.tune, begin);
-
-    var mix = ctx.createGain();
-    mix.gain.value = 0.5;
-    // Main firing note, plus half and one-and-a-half times it for the growl
-    [[1, 'sawtooth', 0.55], [0.5, 'sawtooth', 0.45], [1.5, 'triangle', 0.25]].forEach(function (part) {
-      var osc = ctx.createOscillator(), ratio = ctx.createGain(), level = ctx.createGain();
-      osc.type = part[1];
-      osc.frequency.value = 0;
-      ratio.gain.value = part[0];
-      level.gain.value = part[2];
-      pitch.connect(ratio).connect(osc.frequency);
-      osc.connect(level).connect(mix);
-      start(osc, begin);
-    });
-    // Uneven running, so it doesn't sound like a synthesiser holding a note
-    var wobble = ctx.createBufferSource(), slow = ctx.createBiquadFilter(), depth = ctx.createGain();
-    wobble.buffer = noise;
-    wobble.loop = true;
-    slow.type = 'lowpass';
-    slow.frequency.value = 30;
-    depth.gain.value = 90;
-    wobble.connect(slow).connect(depth).connect(pitch.offset);
-    start(wobble, begin);
-    start(pitch, begin);
-
-    var shaper = ctx.createWaveShaper(), tone = ctx.createBiquadFilter();
-    var level = ctx.createGain(), pan = ctx.createStereoPanner();
-    shaper.curve = curve;
-    tone.type = 'lowpass';
-    tone.frequency.setValueAtTime(700, begin);
-    level.gain.setValueAtTime(0, begin);
-    level.gain.linearRampToValueAtTime(0.12 * car.level, begin + 0.5);
-    pan.pan.value = car.pan;
-    mix.connect(shaper).connect(tone).connect(level).connect(pan).connect(out);
-    return { car: car, pitch: pitch.offset, tone: tone.frequency, level: level.gain };
-  });
-
+  function gain(value) { var g = ctx.createGain(); g.gain.value = value; return g; }
+  function filter(type, frequency) {
+    var f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = frequency;
+    return f;
+  }
+  function hiss() {
+    var source = ctx.createBufferSource();
+    source.buffer = hissing;
+    source.loop = true;
+    source.loopStart = Math.random(); // so the cars don't all wobble together
+    return start(source, begin);
+  }
   // Glide on from wherever the value is now
   function glide(param, value, when, time) { param.setTargetAtTime(value, when, time); }
 
+  // All engines go through one fade, a filter that muffles them at a distance, and a little echo
+  // off the grandstands
+  var engines = gain(0), distance = filter('lowpass', 500), echo = ctx.createConvolver();
+  echo.buffer = noise(0.9, function (t) { return Math.pow(1 - t, 4); });
+  engines.connect(distance).connect(out);
+  distance.connect(echo).connect(gain(0.35)).connect(out);
+  engines.gain.setValueAtTime(0, begin);
+  engines.gain.linearRampToValueAtTime(0.5, begin + FADE_IN);
+  distance.frequency.setValueAtTime(500, begin);
+  distance.frequency.exponentialRampToValueAtTime(3500, begin + FADE_IN);
+
+  function wave(levels) {
+    var real = new Float32Array(levels.length + 1), imag = new Float32Array(levels.length + 1);
+    levels.forEach(function (db, k) {
+      var size = Math.pow(10, db / 20), phase = 2.4 * (k + 1) * (k + 1); // scattered, so it isn't one sharp buzz
+      real[k + 1] = size * Math.cos(phase);
+      imag[k + 1] = size * Math.sin(phase);
+    });
+    return ctx.createPeriodicWave(real, imag);
+  }
+  var gridWave = wave(GRID_NOTE), pullWave = wave(PULL_NOTE);
+
+  var cars = CARS.map(function (car) {
+    var pitch = ctx.createConstantSource(), level = gain(car.level), pan = ctx.createStereoPanner();
+    pitch.offset.value = WAITING * car.tune;
+    start(pitch, begin);
+    // It never runs perfectly evenly: a slow wander and a fast flutter
+    [[3, 70], [40, 45]].forEach(function (wobble) {
+      hiss().connect(filter('lowpass', wobble[0])).connect(gain(wobble[1])).connect(pitch.offset);
+    });
+    function note(shape, volume) {
+      var osc = ctx.createOscillator(), mix = gain(volume);
+      osc.setPeriodicWave(shape);
+      osc.frequency.value = 0;
+      pitch.connect(gain(1 / 6)).connect(osc.frequency);
+      osc.connect(mix).connect(level);
+      start(osc, begin);
+      return mix.gain;
+    }
+    pan.pan.value = car.pan;
+    level.connect(pan).connect(engines);
+    return { tune: car.tune, delay: car.delay, pitch: pitch.offset, grid: note(gridWave, 1), pull: note(pullWave, 0) };
+  });
+  var roar = gain(0.36); // exhaust and air
+  hiss().connect(filter('highpass', 400)).connect(roar).connect(engines);
+
+  function tone(frequency, when, length) {
+    var osc = ctx.createOscillator(), level = gain(0);
+    osc.frequency.setValueAtTime(frequency, when);
+    level.gain.setValueAtTime(0, when);
+    osc.connect(level).connect(out);
+    start(osc, when).stop(when + length);
+    return { pitch: osc.frequency, level: level.gain };
+  }
+
   return {
-    // n is 1 to 5: a beep, and the revs come up another step
+    LAUNCH_LENGTH: LAUNCH_LENGTH,
+
+    // n is 1 to 5
     light: function (n, when) {
       when = when || ctx.currentTime;
-      var osc = ctx.createOscillator(), env = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = 660;
-      env.gain.setValueAtTime(0, when);
-      env.gain.linearRampToValueAtTime(0.6, when + 0.008);
-      env.gain.setValueAtTime(0.6, when + 0.13);
-      env.gain.linearRampToValueAtTime(0, when + 0.18);
-      osc.connect(env).connect(out);
-      start(osc, when).stop(when + 0.2);
+      var size = Math.min(1, 0.4 + 0.2 * n) * 0.5, length = 0.34; // the first two are softer
 
-      var revs = n / 5;
-      engines.forEach(function (e) {
-        var t = when + e.car.delay;
-        glide(e.pitch, (IDLE + (GRID - IDLE) * revs) * e.car.tune, t, 0.14);
-        glide(e.tone, 700 + 1500 * revs, t, 0.14);
-        glide(e.level, (0.12 + 0.2 * revs) * e.car.level, t, 0.14);
+      var thump = tone(110, when, length);
+      glide(thump.pitch, 53, when, 0.035);
+      thump.level.linearRampToValueAtTime(0.42 * size, when + 0.015);
+      thump.level.setValueAtTime(0.42 * size, when + length - 0.05);
+      thump.level.linearRampToValueAtTime(0, when + length);
+
+      // A 494 Hz tone and its overtones. Phones can't play the thump, so this is what they get.
+      [0.38, 0.045, 0.035, 0.02, 0.015].forEach(function (loudness, k) {
+        var part = tone(494 * (k + 1), when, length);
+        part.level.linearRampToValueAtTime(loudness * size, when + 0.015);
+        glide(part.level, 0, when + 0.13, 0.025);
       });
+
+      if (n === 3) cars.forEach(function (car) { glide(car.pitch, READY * car.tune, when + car.delay, 0.35); });
     },
 
-    // Lights out: the revs dip as the clutch bites, then climb through the gears into the distance
+    // Lights out: the clutch bites and pulls the revs right down, then they climb through the gears
+    // as the cars disappear up the road
     launch: function (when) {
       when = when || ctx.currentTime;
-      engines.forEach(function (e, k) {
-        var t = when + 0.05 + e.car.delay, tune = e.car.tune;
-        e.pitch.cancelScheduledValues(when);
-        glide(e.pitch, 360 * tune, t, 0.06);
-        glide(e.tone, 4200, t, 0.08);
-        glide(e.level, 0.5 * e.car.level, t, 0.05);
-        t += 0.25;
-        [0.6, 0.65, 0.8, 0.9].forEach(function (gear) {
-          glide(e.pitch, TOP * 1.08 * tune, t, gear * 0.45);
-          t += gear + k * 0.03;
-          glide(e.pitch, AFTER_SHIFT * tune, t, 0.018);
-          t += 0.06;
+      cars.forEach(function (car) {
+        var t = when + car.delay;
+        glide(car.pitch, RELEASE * car.tune, t, 0.08);
+        glide(car.grid, 0, t, 0.1);
+        glide(car.pull, 1, t, 0.1);
+        glide(car.pitch, 700 * car.tune, t + 0.3, 1.9);
+        [1.9, 2.65, 3.4].forEach(function (shift) {
+          glide(car.pitch, 442 * car.tune, t + shift, 0.015);
+          glide(car.pitch, 640 * car.tune, t + shift + 0.07, 1.4);
         });
-        glide(e.level, 0, when + 1 + e.car.delay, 0.55);
-        glide(e.tone, 900, when + 1 + e.car.delay, 0.7);
       });
-      // Tyres and air
-      var hiss = ctx.createBufferSource(), band = ctx.createBiquadFilter(), env = ctx.createGain();
-      hiss.buffer = noise;
-      hiss.loop = true;
-      band.type = 'bandpass';
-      band.frequency.value = 1800;
-      band.Q.value = 0.6;
-      env.gain.setValueAtTime(0, when);
-      env.gain.linearRampToValueAtTime(0.16, when + 0.12);
-      env.gain.setTargetAtTime(0, when + 0.35, 0.5);
-      hiss.connect(band).connect(env).connect(out);
-      start(hiss, when);
+      engines.gain.cancelScheduledValues(when);
+      glide(engines.gain, 0.95, when, 0.25);
+      glide(roar.gain, 0.6, when, 0.2);
+      glide(distance.frequency, 6000, when, 0.25);
+      glide(distance.frequency, 700, when + 1.7, 0.9);
+      glide(engines.gain, 0, when + 1.7, 0.75);
       this.stop(when + LAUNCH_LENGTH);
     },
 
     // Fade out quickly and end everything
     stop: function (when) {
       when = when || ctx.currentTime;
-      out.gain.setTargetAtTime(0, when, 0.03);
+      glide(out.gain, 0, when, 0.03);
       sources.forEach(function (source) { try { source.stop(when + 0.2); } catch (e) {} });
       sources = [];
     }

@@ -19,11 +19,11 @@
   }
 
   // Going dark plays a Formula 1 start, in the order of the FIA's procedure: all lights off, one more
-  // pair of reds at a time, a random hold, then lights out. It runs about 1.4 times as fast as
-  // the real one, which takes 1 second per pair and holds for 0.2 to 3 seconds.
+  // pair of reds at a time, a random hold, then lights out. The real one takes 1 second
+  // per pair and holds for 0.2 to 3 seconds; this is a little quicker, with a hold that varies less.
   // Using the switch again, or pressing Escape, skips to the end without the engines launching.
   // Going back to light is instant and silent. The sound is made in start_sound.js.
-  var STEP = 700, HOLD_MIN = 140, HOLD_MAX = 2100; // ms
+  var STEP = 700, HOLD_MIN = 500, HOLD_MAX = 1500; // ms
   var gantry = null, units = [], timer = null, retract = null;
   var audio = null, sound = null, soundEnd = null;
 
@@ -69,8 +69,10 @@
     }, STEP);
   }
   function launch() {
-    if (sound) sound.launch();
-    soundEnd = setTimeout(silence, 3500); // the cars have gone by then
+    if (sound) {
+      sound.launch();
+      soundEnd = setTimeout(silence, sound.LAUNCH_LENGTH * 1000 + 300);
+    }
     lightsOut();
   }
   function skip() {

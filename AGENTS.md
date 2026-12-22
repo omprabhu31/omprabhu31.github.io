@@ -18,7 +18,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | `_layouts/` | Page templates (`default`, `home`, `page`, `post`, `blog`, `tags`) |
 | `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`, `journey-timeline`, `journey-recent`, `visitor-counter`) |
 | `_sass/` | Theme styles; colours (light and dark), fonts, column width and breakpoint live in `_sass/base/_variables.scss` |
-| `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start; KaTeX init, search) |
+| `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start, generated in code - never add F1's own recordings, its rules don't allow copying them; KaTeX init, search) |
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
 | `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
 | `about.md`, `blog.md`, `contact.md` | Top-level pages |
@@ -68,7 +68,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 
 ### Styling
 - Change theme colours, fonts and spacing in `_sass/base/_variables.scss`, not with one-off inline styles. Every colour is a CSS variable (`var(--text)` etc.) defined once for light and once for dark; never hard-code a colour elsewhere, and check changes in both themes and at phone width.
-- First-time visitors always get light mode, whatever their device setting. The start-lights animation plays only from light to dark; going back to light is instant. It must look and behave like the real F1 gantry (`_sass/includes/_start_gantry.scss`, `site.js`): five hanging units of four lights, all off at first, one pair of reds at a time, a random hold, then all out. It runs about 1.4 times as fast as real life: 0.7 s per pair, 0.14 to 2.1 s hold. It has sound, generated in `start_sound.js` (no audio files): a beep per pair, revs building, cars launching at lights out. Skipping it, going back to light and Reduce Motion are silent (user instructions, 2026-12-22).
+- First-time visitors always get light mode, whatever their device setting. The start-lights animation plays only from light to dark; going back to light is instant. It must look and behave like the real F1 gantry (`_sass/includes/_start_gantry.scss`, `site.js`): five hanging units of four lights, all off at first, one pair of reds at a time, a random hold, then all out. It runs faster than real life: 0.7 s per pair, then a random 0.5 to 1.5 s hold. It has sound, generated in `start_sound.js` (no audio files): engines fade in on the grid, a soft thump and tone per pair, then a realistic standing start (revs drop, then climb through the gears). Keep it gentle: no sudden revving, which could startle visitors. Skipping it, going back to light and Reduce Motion are silent (user instructions, 2026-12-22).
 - The gamedev site (`omprabhu31/gamedev`) carries copies of the layouts, header, styles and `site.js`. When you change those here, make the same change there. Maths uses KaTeX (`katex: true` in `_config.yml`).
 
 ### Assets and file naming
