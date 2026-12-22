@@ -68,7 +68,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 
 ### Styling
 - Change theme colours, fonts and spacing in `_sass/base/_variables.scss`, not with one-off inline styles. Every colour is a CSS variable (`var(--text)` etc.) defined once for light and once for dark; never hard-code a colour elsewhere, and check changes in both themes and at phone width.
-- First-time visitors always get light mode, whatever their device setting. The start-lights animation plays only from light to dark; going back to light is instant. It must look and behave like the real F1 gantry (`_sass/includes/_start_gantry.scss`, `site.js`): five hanging units of four lights, all off at first, one pair of reds per second, a random hold, then all out (user instructions, 2026-12-22).
+- First-time visitors always get light mode, whatever their device setting. The start-lights animation plays only from light to dark; going back to light is instant. It must look and behave like the real F1 gantry (`_sass/includes/_start_gantry.scss`, `site.js`): five hanging units of four lights, all off at first, one pair of reds at a time, a random hold, then all out. It runs about 1.4 times as fast as real life: 0.7 s per pair, 0.14 to 2.1 s hold (user instructions, 2026-12-22).
 - The gamedev site (`omprabhu31/gamedev`) carries copies of the layouts, header, styles and `site.js`. When you change those here, make the same change there. Maths uses KaTeX (`katex: true` in `_config.yml`).
 
 ### Assets and file naming
