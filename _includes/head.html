@@ -5,14 +5,11 @@
 		content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.theme_settings.description }}{% endif %}">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<meta name="color-scheme" content="light dark">
-
-	<!-- Apply the saved light/dark choice before anything is drawn, so the page doesn't flash -->
+	<!-- Light is the default. Apply a saved dark choice before anything is drawn, so the page doesn't flash -->
 	<script>
 		document.documentElement.classList.remove('no-js');
 		try {
-			var theme = localStorage.getItem('theme');
-			if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+			if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 		} catch (e) {}
 	</script>
 

@@ -6,26 +6,26 @@
   padding: 1.6em 1em;
   border: 1px solid var(--border);
   border-radius: $radius;
-  background: #070819; // an arcade screen stays dark in both themes
+  background: $arcade-screen; // an arcade screen stays dark in both themes
   line-height: 1.4;
 
   &__caption {
     font-size: 0.7em;
     letter-spacing: 0.2em;
-    color: #a4ecdf;
+    color: $arcade-caption;
   }
 
   &__score {
     font-size: 1.9em;
     margin: 0.45em 0;
-    color: #fff;
-    text-shadow: 0 0 10px #1abc9c, 0 0 2px #1abc9c;
+    color: $arcade-score;
+    text-shadow: 0 0 10px $arcade-glow, 0 0 2px $arcade-glow;
     font-variant-numeric: tabular-nums;
   }
 
   &__blink {
     font-size: 0.6em;
-    color: #ffd166;
+    color: $arcade-blink;
     animation: arcade-counter-blink 1.6s steps(1) infinite;
   }
 

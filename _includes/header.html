@@ -26,7 +26,7 @@
       {% if site.theme_settings.search %}
       <li>
         <form action="{{ "/search.html" | relative_url }}" method="get">
-          <input type="search" name="query" placeholder="Search" aria-label="Search">
+          <input type="search" id="search-box" name="query" placeholder="Search" aria-label="Search">
         </form>
       </li>
       {% endif %}
