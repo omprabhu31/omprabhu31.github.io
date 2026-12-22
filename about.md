@@ -6,7 +6,9 @@ feature-img: "assets/img/sample_feature_img.png"
 hide: true
 ---
 
-Seems like you wanna know more about me (wink wink)! For starters, my name is Om Prabhu. I'm currently doing an MSc in Artificial Intelligence at the <a href="https://www.ed.ac.uk/">University of Edinburgh</a>. Alongside that, I work as a data scientist at <a href="https://www.elfbeauty.com/">e.l.f. Beauty</a>, where I build forecasts and dashboards that help the company plan for demand. Before that, I spent two and a half years as a data scientist at <a href="https://lyric.tech/">Lyric</a>, working on forecasting and AI. I also have a dual degree (B.Tech + M.Tech) from the <a href="https://www.me.iitb.ac.in/">Department of Mechanical Engineering, IIT Bombay</a>.
+Seems like you wanna know more about me (wink wink)! For starters, my name is Om Prabhu. I'm currently doing an MSc in Artificial Intelligence at the <a href="https://www.ed.ac.uk/">University of Edinburgh</a>. Alongside that, I work as a data scientist at <a href="https://www.elfbeauty.com/">e.l.f. Beauty</a>, where I build forecasts and dashboards that help the company plan for demand. Here's how I got here:
+
+{% include journey-timeline.html %}
 
 I love playing video games (any genre, but I prefer story rich stuff the most). I honestly believe that video games are the best form of entertainment (more about that sometime later), and personally they help refresh my mind and concentrate on other slightly boring stuff. Some of my favourite titles are the <a href="https://en.wikipedia.org/wiki/Red_Dead_Redemption"><i>Red Dead Redemption</i></a> series, <a href="https://store.steampowered.com/app/319630/"><i>Life is Strange</i></a>, the <a href="https://en.wikipedia.org/wiki/Super_Mario"><i>Super Mario</i></a> series and <a href="https://ducky-dev.itch.io/kyle-is-famous"><i>Kyle is Famous</i></a>. I also love platformers (and I also suck at platformers ;-;). On a side note, I've also taken a set of online courses in Game Design and Development.
 
