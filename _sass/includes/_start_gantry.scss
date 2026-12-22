@@ -54,7 +54,7 @@ $lens: 1.75rem;
       width: $lens;
       height: $lens;
       border-radius: 50%;
-      box-shadow: inset 0 0.2rem 0.3rem rgba(0, 0, 0, 0.6);
+      box-shadow: inset 0 0.2rem 0.3rem $lens-shadow;
 
       & + i { margin-top: 0.3rem; }
       &:nth-child(1) { background: $lens-orange-off; }

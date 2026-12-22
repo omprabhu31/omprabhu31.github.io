@@ -19,7 +19,7 @@
   position: absolute;
   left: $gutter;
   top: -4rem;
-  z-index: 3;
+  z-index: 6; // above the header (5) and the start gantry (4)
   padding: 0.5em 1em;
   background: var(--background);
 
