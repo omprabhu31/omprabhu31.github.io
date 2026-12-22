@@ -8,7 +8,7 @@
   title: "Data Scientist (part-time)"
   place: "e.l.f. Beauty"
   url: "https://www.elfbeauty.com/"
-  text: "Building forecasts and dashboards that help the company plan for demand."
+  text: "Building forecasting science and dashboards that help demand planners see what's coming."
   current: true
 
 - kind: award
@@ -31,14 +31,14 @@
   title: "Data Scientist"
   place: "Lyric"
   url: "https://lyric.tech/"
-  text: "Joined as an intern and went full-time that June. I led projects that helped consumer goods companies predict demand, improving their forecasts by about 4% on average."
+  text: "Led implementations that helped CPG companies predict demand, improving their forecasts by about 4% on average."
 
 - kind: work
   dates: "Jan 2023 - May 2023"
   title: "Teaching Assistant"
   place: "IIT Bombay"
   url: "https://www.me.iitb.ac.in/"
-  text: "Mentored 28 students on group projects, from managing stock to optimising racetracks."
+  text: "Mentored 28 students on group projects, from managing stock investments to optimising racetracks."
 
 - kind: work
   dates: "May 2022 - Jul 2022"
