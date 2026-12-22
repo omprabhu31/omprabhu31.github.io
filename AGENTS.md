@@ -46,6 +46,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 - Always set an explicit `permalink` with a trailing slash.
 - Use `{{ site.baseurl }}` / `relative_url` in templates for internal links. In Markdown content, root-relative links (`/academics/courses/`) match existing style.
 - Content mixes Markdown and inline HTML (`<h3>`, `<ul><li>`, `<center>`). Follow the style of the file you're editing.
+- Website copy should always read well to an average person: short sentences, plain words, no unexplained jargon (user instruction, 2026-12-22).
 
 ### Blog posts
 - `_posts/YYYY-MM-DD-slug.md`, with `layout: post`, `title`, and optionally `tags` and `feature-img`.
