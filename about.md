@@ -6,7 +6,7 @@ feature-img: "assets/img/sample_feature_img.png"
 hide: true
 ---
 
-Seems like you wanna know more about me (wink wink)! For starters, my name is Om Prabhu. I'm currently doing an MSc in Artificial Intelligence at the <a href="https://www.ed.ac.uk/">University of Edinburgh</a>. Alongside that, I work as a data scientist at <a href="https://www.elfbeauty.com/">e.l.f. Beauty</a>, where I build forecasts and dashboards that help the company plan for demand. Here's how I got here:
+Seems like you wanna know more about me (wink)! For starters, my name is Om Prabhu. I'm currently doing an MSc in Artificial Intelligence at the <a href="https://www.ed.ac.uk/">University of Edinburgh</a>. Alongside that, I work as a data scientist at <a href="https://www.elfbeauty.com/">e.l.f. Beauty</a>, where I build forecasts and dashboards that help the company plan for demand. Here's how I got here:
 
 {% include journey-timeline.html %}
 
