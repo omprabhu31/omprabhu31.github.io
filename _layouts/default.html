@@ -12,6 +12,7 @@ hide: true
     </main>
     {% include footer.html %}
     <!-- ?v= gives each build a new address, so browsers never pair a new page with an old script -->
+    <script src="{{ "/assets/js/start_sound.js" | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ "/assets/js/site.js" | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <!-- GoatCounter analytics (powers the visitor counter on the home page; ignores localhost) -->
     <script data-goatcounter="https://omprabhu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
