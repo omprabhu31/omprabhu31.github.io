@@ -14,9 +14,11 @@ I love playing video games (any genre, but I prefer story rich stuff the most). 
 
 Here's a sneak peek from my Steam art gallery:
 
-<img src="/assets/img/lis_finalchoice.jpg" alt="Life is Strange" width="454">
-<img src="/assets/img/deer.jpg" alt="Red Dead Redemption 2" width="454">
-<img src="/assets/img/journey.jpg" alt="Journey" width="454">
-<img src="/assets/img/house.jpg" alt="What Remains of Edith Finch" width="454">
+<div class="image-grid">
+<img src="/assets/img/lis_finalchoice.jpg" alt="Life is Strange">
+<img src="/assets/img/deer.jpg" alt="Red Dead Redemption 2">
+<img src="/assets/img/journey.jpg" alt="Journey">
+<img src="/assets/img/house.jpg" alt="What Remains of Edith Finch">
+</div>
 
 Apart from playing games, I listen to music (like seriously, a lot of it). Here is my [Favourites](https://open.spotify.com/playlist/71jTfHYeJXhq0u1iFzOzkI?si=SnhE73jDTbCbBvR3R2hOOg) playlist on Spotify. And finally, I love watching PewDiePie (I practically grew up watching his videos) and videogamedunkey. That's it for now, more in my later blog posts. Adiós amigos, stay safe!
