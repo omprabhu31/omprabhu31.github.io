@@ -63,7 +63,7 @@ $menu-motion: 0.2s ease-out;
     transform: translateY(-0.2em) rotate(45deg);
     transition: transform $menu-motion;
   }
-  > button[aria-expanded='true']::after { transform: rotate(225deg); }
+  > button[aria-expanded='true']::after { transform: translateY(0) rotate(225deg); }
   > button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
