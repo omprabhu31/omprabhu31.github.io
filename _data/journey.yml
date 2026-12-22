@@ -16,7 +16,7 @@
   title: "2nd place, Wordsmith.AI track"
   place: "HackTheBurgh"
   url: "https://github.com/TarunTomar122/hacktheburgh-agent"
-  text: "Scotland's largest hackathon. My team built Elliot, an agentic AI bot that browses the web to support patients after medical negligence."
+  text: "Scotland's largest hackathon. My team built Elliot, an agentic AI bot that supports patients after medical negligence."
 
 - kind: study
   dates: "Sep 2026 - Aug 2027"
@@ -38,7 +38,7 @@
   title: "Teaching Assistant"
   place: "IIT Bombay"
   url: "https://www.me.iitb.ac.in/"
-  text: "Mentored 28 students on group projects, from managing stock investments to optimising racetracks."
+  text: "Mentored 28 students on group projects, from managing stock portfolios to optimising racetracks."
 
 - kind: work
   dates: "May 2022 - Jul 2022"
