@@ -61,7 +61,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 - `_resume/main.tex` is the master copy of the CV. The user no longer uses Overleaf: edit `main.tex` directly, and don't overwrite it from an Overleaf export unless asked.
 - `_resume/` exists only on the user's machine. **Never commit the CV source**; only the built `resume.pdf` goes on GitHub. If `_resume/` is missing, stop and ask the user where the source is. Don't recreate it.
 - `_resume/build.sh` (needs `latexmk`) compiles `main.tex` and copies the PDF to `/resume.pdf`.
-- The CV must stay **one page**; `build.sh` warns if it isn't. Fix it by tightening spacing or wording in `main.tex` (never by cutting content without asking), and say what you changed. Spacing is already tight: `top=12mm`, `bottom=11mm`, `\vspace{-17 pt}` before the lower section headings. The Visual Acuity project is hidden in `\begin{comment}`.
+- The CV must stay **one page**; `build.sh` warns if it isn't. Fix it by tightening spacing or wording in `main.tex` (never by cutting content without asking), and say what you changed. Spacing is already tight: `top=12mm`, `bottom=10mm`, `\vspace{-19 pt}` before the lower section headings. To close the gap after an entry, put the `\vspace` inside its last argument; placed between entries it pulls up the next section heading instead. Check the rendered PDF, not just the page count. The Visual Acuity project is hidden in `\begin{comment}`.
 - Commit only `resume.pdf` (a small change, straight to `master`).
 
 ### Styling
