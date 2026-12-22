@@ -18,29 +18,51 @@
     syncToggle();
   }
 
-  // Going dark runs a Formula 1 start: five red lights come on one by one (the timing is in
-  // _header.scss), hold for a moment, then it's lights out. A second click skips the wait.
-  // Going back to light is instant.
-  var LIGHTS_OUT_AFTER = 1200; // ms: the fifth light comes on at 800
-  var countdown = null;
+  // Going dark plays a Formula 1 start, in the order and timing of the FIA's procedure: all lights
+  // off, one more pair of reds each second, a random hold of 0.2 to 3 seconds, then lights out.
+  // Using the switch again, or pressing Escape, skips to the end. Going back to light is instant.
+  var ONE_SECOND = 1000;
+  var gantry = null, units = [], timer = null, retract = null;
+
+  function buildGantry() {
+    var unit = '<span class="start-gantry__unit"><i></i><i></i><i></i><i></i></span>';
+    gantry = document.createElement('div');
+    gantry.className = 'start-gantry';
+    gantry.setAttribute('aria-hidden', 'true');
+    gantry.innerHTML = '<div class="start-gantry__pole"></div><div class="start-gantry__units">' + unit.repeat(5) + '</div>';
+    document.body.appendChild(gantry);
+    units = Array.prototype.slice.call(gantry.querySelectorAll('.start-gantry__unit'));
+    gantry.getBoundingClientRect(); // place it off screen first, so it slides in
+  }
+  function startSequence() {
+    if (!gantry) buildGantry();
+    clearTimeout(retract);
+    gantry.classList.add('is-down');
+    var lit = 0;
+    timer = setTimeout(function next() {
+      units[lit].classList.add('is-lit');
+      lit += 1;
+      timer = lit < units.length
+        ? setTimeout(next, ONE_SECOND)
+        : setTimeout(lightsOut, 200 + Math.random() * 2800);
+    }, ONE_SECOND);
+  }
   function lightsOut() {
-    clearTimeout(countdown);
-    countdown = null;
-    toggle.classList.remove('is-starting');
+    clearTimeout(timer);
+    timer = null;
+    units.forEach(function (unit) { unit.classList.remove('is-lit'); });
     setTheme('dark');
+    retract = setTimeout(function () { gantry.classList.remove('is-down'); }, 700);
   }
   toggle.addEventListener('click', function () {
-    if (countdown) {
-      lightsOut();
-    } else if (isDark()) {
-      setTheme('light');
-    } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      lightsOut();
-    } else {
-      toggle.classList.add('is-starting');
-      countdown = setTimeout(lightsOut, LIGHTS_OUT_AFTER);
-    }
+    if (timer) lightsOut();
+    else if (isDark()) setTheme('light');
+    else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTheme('dark');
+    else startSequence();
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && timer) lightsOut(); });
+  // Following a link halfway through still counts as choosing dark
+  window.addEventListener('pagehide', function () { if (timer) lightsOut(); });
   syncToggle();
 
   // Menus: a button with aria-expanded shows whatever comes right after it (see _header.scss).

@@ -1,0 +1,69 @@
+/* --- Formula 1 start lights, shown when going from light to dark (assets/js/site.js) ---
+   Modelled on the real gantry: five separate units hanging from a pole, four lights in each.
+   From the top: orange, green, red, red. Only the reds are used for the start. */
+$lens: 1.75rem;
+
+.start-gantry {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  padding: 5.5rem 1.25rem 0; // hangs below the menu, whose text stays in front of the rods
+  pointer-events: none;
+  transform: translate(-50%, -110%);
+  visibility: hidden;
+  transition: transform 0.45s ease-in, visibility 0s 0.45s;
+
+  &.is-down {
+    transform: translate(-50%, 0);
+    visibility: visible;
+    transition: transform 0.45s ease-out;
+  }
+
+  // The two rods holding the pole
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0.5rem;
+    width: 3px;
+    height: 5.5rem;
+    background: $gantry-pole;
+  }
+  &::after { left: auto; right: 0.5rem; }
+
+  &__pole {
+    height: 0.5rem;
+    margin: 0 -1.25rem;
+    border-radius: 0.25rem;
+    background: $gantry-pole;
+  }
+  &__units {
+    display: flex;
+    gap: 0.6rem;
+  }
+  &__unit {
+    padding: 0.4rem;
+    border: 1px solid $gantry-edge;
+    border-top: 0;
+    border-radius: 0 0 0.3rem 0.3rem;
+    background: $gantry-unit;
+
+    i {
+      display: block;
+      width: $lens;
+      height: $lens;
+      border-radius: 50%;
+      box-shadow: inset 0 0.2rem 0.3rem rgba(0, 0, 0, 0.6);
+
+      & + i { margin-top: 0.3rem; }
+      &:nth-child(1) { background: $lens-orange-off; }
+      &:nth-child(2) { background: $lens-green-off; }
+      &:nth-child(n + 3) { background: $lens-red-off; }
+    }
+    &.is-lit i:nth-child(n + 3) {
+      background: radial-gradient(circle, $lens-red-core, $lens-red-on 55%);
+      box-shadow: 0 0 1rem $lens-red-on;
+    }
+  }
+}

@@ -48,10 +48,15 @@ $arcade-score: #fff !default;
 $arcade-glow: #1abc9c !default;
 $arcade-blink: #ffd166 !default;
 
-// Start lights on the light/dark switch (_includes/header.html), the same in both themes
-$lights-panel: #0b0c14 !default;
-$lights-off: #3a3d4d !default;
-$lights-on: #ff2a1f !default;
+// Formula 1 start gantry (includes/_start_gantry.scss), the same in both themes
+$gantry-pole: #8b929e !default;
+$gantry-unit: #14151a !default;
+$gantry-edge: #3b3e49 !default;
+$lens-orange-off: #3d2f1c !default;
+$lens-green-off: #1b3325 !default;
+$lens-red-off: #3a1717 !default;
+$lens-red-on: #ff1e0f !default;
+$lens-red-core: #ff7a5c !default;
 
 // Everyone starts in light mode, whatever their device setting. The switch sets data-theme on <html>.
 :root { @include light-colours; }

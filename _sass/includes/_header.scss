@@ -5,6 +5,7 @@
 .site-header {
   @extend %column;
   position: relative;
+  z-index: 5; // menu text stays in front of the start gantry's rods
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -62,18 +63,18 @@
   > button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
-// Light/dark switch: Formula 1 start lights. The timing below has to match assets/js/site.js.
+// Light/dark switch
 .theme-toggle {
-  display: flex;
   flex: none;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem; // a comfortable tap area
+  width: 2.75rem; // a comfortable tap area, without extra space around the icon
+  height: 2.75rem;
+  margin: 0 -0.75rem;
+  padding: 0.75rem;
 
   svg {
     display: block;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -82,36 +83,6 @@
   }
   &[aria-pressed='false'] .theme-toggle__sun,
   &[aria-pressed='true'] .theme-toggle__moon { display: none; }
-}
-.start-lights {
-  display: flex;
-  gap: 0.2rem;
-  padding: 0.3rem 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 0.3rem;
-  background: $lights-panel;
-
-  i {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: $lights-off;
-  }
-  [aria-pressed='false'] > & i {
-    background: $lights-on;
-    box-shadow: 0 0 0.3rem $lights-on;
-  }
-  // Light to dark only: the lights come on one by one, then all go out together
-  .is-starting > & i { animation: start-light 0.01s linear both; }
-  @for $n from 1 through 5 {
-    .is-starting > & i:nth-child(#{$n}) { animation-delay: $n * 0.16s; }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle .start-lights i { animation: none !important; }
-}
-@keyframes start-light {
-  from { background: $lights-off; box-shadow: none; }
 }
 .no-js .theme-toggle, .no-js .menu-button { display: none; }
 
