@@ -38,6 +38,8 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
 LINK_RE = re.compile(r'(?:href|src)\s*=\s*"([^"]+)"|\]\(([^)\s]+(?: [^)"]+)*)\)')
+# `url: "..."` entries in _data/*.yml, which templates turn into links.
+DATA_URL_RE = re.compile(r'^[ \t-]*url:\s*["\']?([^"\'\s]+)', re.M)
 PERMALINK_RE = re.compile(r"^permalink:\s*[\"']?([^\"'\s]+)", re.M)
 
 
@@ -51,7 +53,7 @@ def source_files(files):
     for f in files:
         if f in ("README.md", "AGENTS.md", "CLAUDE.md") or f.startswith("_scripts/"):
             continue
-        if f.endswith((".md", ".html")) or f == "_config.yml":
+        if f.endswith((".md", ".html")) or f == "_config.yml" or f.startswith("_data/"):
             yield f
 
 
@@ -77,8 +79,11 @@ def extract_links(files):
     links = []
     for f in files:
         text = open(f, encoding="utf-8", errors="ignore").read()
-        for m in LINK_RE.finditer(text):
-            url = (m.group(1) or m.group(2)).strip().strip("<>")
+        found = [m.group(1) or m.group(2) for m in LINK_RE.finditer(text)]
+        if f.startswith("_data/"):
+            found += DATA_URL_RE.findall(text)
+        for url in found:
+            url = url.strip().strip("<>")
             if "{{" in url or "{%" in url:
                 continue
             if url.startswith(("mailto:", "tel:", "javascript:", "#", "data:")):

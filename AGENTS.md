@@ -22,6 +22,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
 | `index.md` | Home page (`layout: home`) with the main link list |
 | `about.md`, `blog.md`, `contact.md` | Top-level pages |
+| `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`). Keep it in step with the CV |
 | `academics/courses.md` | Course list, grouped by semester |
 | `academics/notes/` | Course notes: one folder per course (LaTeX source + compiled PDF + figures), indexed by `notes.md` |
 | `resume.pdf` | Current resume (linked from the nav in `_layouts/default.html` and from `index.md`). Built from `_resume/`, don't edit by hand |

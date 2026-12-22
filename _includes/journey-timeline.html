@@ -1,0 +1,15 @@
+{% comment %}
+  Career timeline for the About page. Entries: _data/journey.yml. Styles: _sass/includes/_journey_timeline.scss.
+{% endcomment %}
+<ol class="journey">
+{% for item in site.data.journey %}
+  <li class="journey__item journey__item--{{ item.kind }}{% if item.current %} journey__item--current{% endif %}">
+    <div class="journey__card">
+      <div class="journey__meta"><span class="journey__kind">{{ item.kind }}</span> <span class="journey__dates">{{ item.dates }}</span></div>
+      <div class="journey__title">{{ item.title }}</div>
+      <div class="journey__place"><a href="{{ item.url }}">{{ item.place }}</a></div>
+      {% if item.text %}<div class="journey__text">{{ item.text }}</div>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ol>

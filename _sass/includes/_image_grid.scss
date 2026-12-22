@@ -1,0 +1,15 @@
+/* --- Two-column image grid (Steam art on the About page) --- */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6em;
+  margin: 1em 0;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover; // crops slightly if an image isn't 16:9, so the rows line up
+    border-radius: .3em;
+  }
+}
