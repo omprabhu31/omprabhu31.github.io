@@ -101,11 +101,10 @@
     background: $lights-on;
     box-shadow: 0 0 0.3rem $lights-on;
   }
-  // One by one: on the way to dark (.is-starting, then all go out together) and back to light (.is-lighting)
-  .is-starting > & i, .is-lighting > & i { animation: start-light 0.01s linear both; }
+  // Light to dark only: the lights come on one by one, then all go out together
+  .is-starting > & i { animation: start-light 0.01s linear both; }
   @for $n from 1 through 5 {
     .is-starting > & i:nth-child(#{$n}) { animation-delay: $n * 0.16s; }
-    .is-lighting > & i:nth-child(#{$n}) { animation-delay: ($n - 1) * 0.07s; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

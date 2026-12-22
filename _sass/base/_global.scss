@@ -103,13 +103,12 @@ code, kbd, samp {
   border-radius: 0.25em;
   background: var(--surface);
 }
-// The syntax colours (external/_syntax.scss) only suit a light background
 pre {
   overflow-x: auto;
   padding: 1em;
   border-radius: $radius;
-  background: #fff;
-  color: #222;
+  background: $code-background;
+  color: $code-text;
 }
 
 // KaTeX

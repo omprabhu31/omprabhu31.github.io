@@ -2,13 +2,11 @@
 (function () {
   var root = document.documentElement;
 
-  // Light/dark. The saved choice is applied early, in _includes/head.html; without one
-  // the site follows the device setting.
+  // Light/dark. Everyone starts in light mode. A saved choice is applied early, in _includes/head.html.
   var toggle = document.querySelector('.theme-toggle');
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function isDark() {
-    return root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+    return root.dataset.theme === 'dark';
   }
   function syncToggle() {
     toggle.setAttribute('aria-pressed', String(isDark()));
@@ -22,6 +20,7 @@
 
   // Going dark runs a Formula 1 start: five red lights come on one by one (the timing is in
   // _header.scss), hold for a moment, then it's lights out. A second click skips the wait.
+  // Going back to light is instant.
   var LIGHTS_OUT_AFTER = 1200; // ms: the fifth light comes on at 800
   var countdown = null;
   function lightsOut() {
@@ -31,11 +30,9 @@
     setTheme('dark');
   }
   toggle.addEventListener('click', function () {
-    toggle.classList.remove('is-lighting');
     if (countdown) {
       lightsOut();
     } else if (isDark()) {
-      toggle.classList.add('is-lighting');
       setTheme('light');
     } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       lightsOut();
@@ -44,7 +41,6 @@
       countdown = setTimeout(lightsOut, LIGHTS_OUT_AFTER);
     }
   });
-  systemDark.addEventListener('change', syncToggle);
   syncToggle();
 
   // Menus: a button with aria-expanded shows whatever comes right after it (see _header.scss).

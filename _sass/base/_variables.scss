@@ -37,14 +37,22 @@ $breakpoint: 760px !default;     // below this: phone layout
   --journey-award: #ff9eaa;
 }
 
+// Code blocks stay light in both themes, because the syntax colours need a light background
+$code-background: #fff !default;
+$code-text: #222 !default;
+
+// Arcade visitor counter on the home page, the same in both themes
+$arcade-screen: #070819 !default;
+$arcade-caption: #a4ecdf !default;
+$arcade-score: #fff !default;
+$arcade-glow: #1abc9c !default;
+$arcade-blink: #ffd166 !default;
+
 // Start lights on the light/dark switch (_includes/header.html), the same in both themes
 $lights-panel: #0b0c14 !default;
 $lights-off: #3a3d4d !default;
 $lights-on: #ff2a1f !default;
 
-// Follow the device setting unless the visitor used the switch, which sets data-theme on <html>
+// Everyone starts in light mode, whatever their device setting. The switch sets data-theme on <html>.
 :root { @include light-colours; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { @include dark-colours; }
-}
 :root[data-theme='dark'] { @include dark-colours; }

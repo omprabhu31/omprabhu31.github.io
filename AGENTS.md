@@ -68,6 +68,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 
 ### Styling
 - Change theme colours, fonts and spacing in `_sass/base/_variables.scss`, not with one-off inline styles. Every colour is a CSS variable (`var(--text)` etc.) defined once for light and once for dark; never hard-code a colour elsewhere, and check changes in both themes and at phone width.
+- First-time visitors always get light mode, whatever their device setting. The start-lights animation plays only from light to dark; going back to light is instant (user instruction, 2026-12-22).
 - The gamedev site (`omprabhu31/gamedev`) carries copies of the layouts, header, styles and `site.js`. When you change those here, make the same change there. Maths uses KaTeX (`katex: true` in `_config.yml`).
 
 ### Assets and file naming
