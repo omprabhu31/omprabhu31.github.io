@@ -1,41 +1,13 @@
-# Entries for the timeline on the About page (_includes/journey-timeline.html), oldest first.
+# Entries for the timeline on the About page (_includes/journey-timeline.html), newest first (add new ones at the top).
 # Source: Om's LinkedIn profile and CV (Dec 2026).
 # kind: study | work | award. It sets the colour, the label and the side of the line on wide screens.
 # current: true marks something still going on (glowing dot). Remove it when it ends.
-- kind: study
-  dates: "Jul 2019 - Jun 2024"
-  title: "B.Tech + M.Tech, Mechanical Engineering"
-  place: "IIT Bombay"
-  url: "https://www.me.iitb.ac.in/"
-  text: "A five-year dual degree, with a minor in control engineering. For my thesis, I taught a simulated self-driving car to follow a path and avoid obstacles."
-
 - kind: work
-  dates: "May 2022 - Jul 2022"
-  title: "Research and Development Intern"
-  place: "SEDEMAC"
-  url: "https://www.sedemac.com/"
-  text: "Ran computer simulations to see how well rivets and screws hold a motor together under load."
-
-- kind: work
-  dates: "Jan 2023 - May 2023"
-  title: "Teaching Assistant"
-  place: "IIT Bombay"
-  url: "https://www.me.iitb.ac.in/"
-  text: "Mentored 28 students on group projects, from managing stock to optimising racetracks."
-
-- kind: work
-  dates: "Jan 2024 - Aug 2026"
-  title: "Data Scientist"
-  place: "Lyric"
-  url: "https://lyric.tech/"
-  text: "Joined as an intern and went full-time that June. I led projects that helped consumer goods companies predict demand, making their forecasts about 4% better on average."
-
-- kind: study
-  dates: "Sep 2026 - Aug 2027"
-  title: "MSc, Artificial Intelligence"
-  place: "University of Edinburgh"
-  url: "https://www.ed.ac.uk/"
-  text: "Learning more about machine learning and how computers understand language."
+  dates: "Dec 2026 - now"
+  title: "Data Scientist (part-time)"
+  place: "e.l.f. Beauty"
+  url: "https://www.elfbeauty.com/"
+  text: "Building forecasts and dashboards that help the company plan for demand."
   current: true
 
 - kind: award
@@ -45,10 +17,38 @@
   url: "https://github.com/TarunTomar122/hacktheburgh-agent"
   text: "At Scotland's largest hackathon, my team built Elliot: five AI helpers that browse the web to support patients after medical negligence."
 
-- kind: work
-  dates: "Dec 2026 - now"
-  title: "Data Scientist (part-time)"
-  place: "e.l.f. Beauty"
-  url: "https://www.elfbeauty.com/"
-  text: "Building forecasts and dashboards that help the company plan for demand."
+- kind: study
+  dates: "Sep 2026 - Aug 2027"
+  title: "MSc, Artificial Intelligence"
+  place: "University of Edinburgh"
+  url: "https://www.ed.ac.uk/"
+  text: "Learning more about machine learning and how computers understand language."
   current: true
+
+- kind: work
+  dates: "Jan 2024 - Aug 2026"
+  title: "Data Scientist"
+  place: "Lyric"
+  url: "https://lyric.tech/"
+  text: "Joined as an intern and went full-time that June. I led projects that helped consumer goods companies predict demand, making their forecasts about 4% better on average."
+
+- kind: work
+  dates: "Jan 2023 - May 2023"
+  title: "Teaching Assistant"
+  place: "IIT Bombay"
+  url: "https://www.me.iitb.ac.in/"
+  text: "Mentored 28 students on group projects, from managing stock to optimising racetracks."
+
+- kind: work
+  dates: "May 2022 - Jul 2022"
+  title: "Research and Development Intern"
+  place: "SEDEMAC"
+  url: "https://www.sedemac.com/"
+  text: "Ran computer simulations to see how well rivets and screws hold a motor together under load."
+
+- kind: study
+  dates: "Jul 2019 - Jun 2024"
+  title: "B.Tech + M.Tech, Mechanical Engineering"
+  place: "IIT Bombay"
+  url: "https://www.me.iitb.ac.in/"
+  text: "A five-year dual degree, with a minor in control engineering. For my thesis, I taught a simulated self-driving car to follow a path and avoid obstacles."

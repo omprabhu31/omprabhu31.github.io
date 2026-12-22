@@ -92,7 +92,8 @@ $journey-dot: 14px;
       // Neighbours on opposite sides can overlap vertically, which closes the empty gaps
       &--study + &--work,
       &--study + &--award,
-      &--work + &--study { margin-top: -4em; }
+      &--work + &--study,
+      &--award + &--study { margin-top: -4em; }
     }
   }
 }
