@@ -14,11 +14,11 @@ window.createStartSound = function (ctx) {
 
   // Engine pitch, as cylinder firings per second. A V6 fires three times per turn, so revs = pitch * 20
   var WAITING = 485, READY = 550, RELEASE = 205;
-  var CARS = [ // delay is the driver's reaction; pan is left (-1) to right (1)
+  var CARS = [ // the first car leaves exactly at lights out, the rest just after; pan is left (-1) to right (1)
     { tune: 1.00, level: 1.00, pan: -0.1, delay: 0.00 },
-    { tune: 1.03, level: 0.45, pan: 0.55, delay: 0.07 },
-    { tune: 0.97, level: 0.40, pan: -0.6, delay: 0.13 },
-    { tune: 1.015, level: 0.30, pan: 0.3, delay: 0.21 }
+    { tune: 1.03, level: 0.45, pan: 0.55, delay: 0.04 },
+    { tune: 0.97, level: 0.40, pan: -0.6, delay: 0.09 },
+    { tune: 1.015, level: 0.30, pan: 0.3, delay: 0.14 }
   ];
 
   // How loud each part of the engine note is, in dB, at 1/6, 2/6, 3/6... of the firing pitch: held on
@@ -67,7 +67,7 @@ window.createStartSound = function (ctx) {
   engines.connect(distance).connect(out);
   distance.connect(echo).connect(gain(0.35)).connect(out);
   engines.gain.setValueAtTime(0, begin);
-  engines.gain.linearRampToValueAtTime(0.5, begin + FADE_IN);
+  engines.gain.linearRampToValueAtTime(0.4, begin + FADE_IN);
   distance.frequency.setValueAtTime(500, begin);
   distance.frequency.exponentialRampToValueAtTime(3500, begin + FADE_IN);
 
@@ -145,21 +145,21 @@ window.createStartSound = function (ctx) {
       when = when || ctx.currentTime;
       cars.forEach(function (car) {
         var t = when + car.delay;
-        glide(car.pitch, RELEASE * car.tune, t, 0.08);
-        glide(car.grid, 0, t, 0.1);
-        glide(car.pull, 1, t, 0.1);
-        glide(car.pitch, 700 * car.tune, t + 0.3, 1.9);
-        [1.9, 2.65, 3.4].forEach(function (shift) {
+        glide(car.pitch, RELEASE * car.tune, t, 0.045);
+        glide(car.grid, 0, t, 0.04);
+        glide(car.pull, 1, t, 0.04);
+        glide(car.pitch, 700 * car.tune, t + 0.15, 1.9);
+        [1.75, 2.5, 3.25].forEach(function (shift) {
           glide(car.pitch, 442 * car.tune, t + shift, 0.015);
           glide(car.pitch, 640 * car.tune, t + shift + 0.07, 1.4);
         });
       });
       engines.gain.cancelScheduledValues(when);
-      glide(engines.gain, 0.95, when, 0.25);
-      glide(roar.gain, 0.6, when, 0.2);
-      glide(distance.frequency, 6000, when, 0.25);
-      glide(distance.frequency, 700, when + 1.7, 0.9);
-      glide(engines.gain, 0, when + 1.7, 0.75);
+      glide(engines.gain, 0.7, when, 0.05);
+      glide(roar.gain, 0.6, when, 0.05);
+      glide(distance.frequency, 6000, when, 0.05);
+      glide(distance.frequency, 700, when + 1.6, 0.9);
+      glide(engines.gain, 0, when + 1.6, 0.75);
       this.stop(when + LAUNCH_LENGTH);
     },
 

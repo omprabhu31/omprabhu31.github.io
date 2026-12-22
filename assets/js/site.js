@@ -46,6 +46,12 @@
       sound = window.createStartSound(audio);
     } catch (e) { sound = null; }
   }
+  // When to play something, on the sound's own clock, so that it is heard at `due` (a performance.now()
+  // time). Speakers lag a little and Bluetooth ones a lot, so sounds are lined up ahead of the lights.
+  function heardAt(due) {
+    var lag = audio.outputLatency || audio.baseLatency || 0;
+    return Math.max(audio.currentTime, audio.currentTime + (due - performance.now()) / 1000 - lag);
+  }
   function silence() {
     clearTimeout(soundEnd);
     if (sound) sound.stop();
@@ -58,21 +64,22 @@
     startSound();
     clearTimeout(retract);
     gantry.classList.add('is-down');
-    var lit = 0;
+    var lit = 0, first = performance.now() + STEP, playing = sound;
+    // Not lined up straight away, as the sound's clock is uneven while it is starting
+    setTimeout(function () { if (sound && sound === playing) sound.light(1, heardAt(first)); }, STEP - 300);
     timer = setTimeout(function next() {
       units[lit].classList.add('is-lit');
       lit += 1;
-      if (sound) sound.light(lit);
-      timer = lit < units.length
-        ? setTimeout(next, STEP)
-        : setTimeout(launch, HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN));
+      var last = lit === units.length;
+      var wait = last ? HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN) : STEP;
+      var when = sound && heardAt(performance.now() + wait);
+      if (sound && last) sound.launch(when);
+      else if (sound) sound.light(lit + 1, when);
+      timer = setTimeout(last ? launch : next, wait);
     }, STEP);
   }
   function launch() {
-    if (sound) {
-      sound.launch();
-      soundEnd = setTimeout(silence, sound.LAUNCH_LENGTH * 1000 + 300);
-    }
+    if (sound) soundEnd = setTimeout(silence, sound.LAUNCH_LENGTH * 1000 + 300);
     lightsOut();
   }
   function skip() {
