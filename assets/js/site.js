@@ -21,11 +21,11 @@
   // Going dark plays a Formula 1 start, in the order of the FIA's procedure: all lights off, one more
   // pair of reds at a time, a random hold, then lights out. It runs about 1.4 times as fast as
   // the real one, which takes 1 second per pair and holds for 0.2 to 3 seconds.
-  // Using the switch again, or pressing Escape, skips to the end.
+  // Using the switch again, or pressing Escape, skips to the end without the engines launching.
   // Going back to light is instant and silent. The sound is made in start_sound.js.
   var STEP = 700, HOLD_MIN = 140, HOLD_MAX = 2100; // ms
   var gantry = null, units = [], timer = null, retract = null;
-  var audio = null, sound = null;
+  var audio = null, sound = null, soundEnd = null;
 
   function buildGantry() {
     var unit = '<span class="start-gantry__unit"><i></i><i></i><i></i><i></i></span>';
@@ -47,6 +47,7 @@
     } catch (e) { sound = null; }
   }
   function silence() {
+    clearTimeout(soundEnd);
     if (sound) sound.stop();
     var old = audio;
     audio = sound = null;
@@ -61,14 +62,24 @@
     timer = setTimeout(function next() {
       units[lit].classList.add('is-lit');
       lit += 1;
-      if (sound) sound.light();
+      if (sound) sound.light(lit);
       timer = lit < units.length
         ? setTimeout(next, STEP)
-        : setTimeout(lightsOut, HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN));
+        : setTimeout(launch, HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN));
     }, STEP);
   }
-  function lightsOut() {
+  function launch() {
+    if (sound) {
+      sound.launch();
+      soundEnd = setTimeout(silence, sound.LAUNCH_LENGTH * 1000 + 300);
+    }
+    lightsOut();
+  }
+  function skip() {
     silence();
+    lightsOut();
+  }
+  function lightsOut() {
     clearTimeout(timer);
     timer = null;
     units.forEach(function (unit) { unit.classList.remove('is-lit'); });
@@ -76,14 +87,14 @@
     retract = setTimeout(function () { gantry.classList.remove('is-down'); }, 700);
   }
   toggle.addEventListener('click', function () {
-    if (timer) lightsOut();
-    else if (isDark()) setTheme('light');
+    if (timer) skip();
+    else if (isDark()) { silence(); setTheme('light'); }
     else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTheme('dark');
     else startSequence();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && timer) lightsOut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (timer) skip(); else silence(); } });
   // Following a link halfway through still counts as choosing dark
-  window.addEventListener('pagehide', function () { if (timer) lightsOut(); });
+  window.addEventListener('pagehide', function () { if (timer) skip(); else silence(); });
   syncToggle();
 
   // Menus: a button with aria-expanded shows whatever comes right after it (see _header.scss).
