@@ -1,0 +1,106 @@
+/* --- The Formula 1 car under the start lights (assets/js/site.js) ---
+   It rolls up as the lights come down, shakes harder with every pair of reds, and races off at
+   lights out. The strip it drives on is as wide as the screen and hides the car beyond its ends. */
+.start-track {
+  position: fixed;
+  top: 9.25rem; // the car sits just below the lights; the space around it is for the smoke
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 14.5rem;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+
+  &.is-ready, &.is-racing { visibility: visible; }
+  &.is-leaving { opacity: 0; transition: opacity 0.25s; } // the start was skipped
+}
+
+.start-car {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  width: 17rem;
+  margin-left: -8.5rem;
+  transform: translateX(calc(-50vw - 100%));
+
+  .is-ready & { transform: none; transition: transform 0.6s cubic-bezier(0.15, 0.7, 0.3, 1); }
+  .is-racing & { transform: translateX(calc(50vw + 100%)); transition: transform 0.8s cubic-bezier(0.4, 0, 0.9, 0.55); }
+
+  svg { display: block; width: 100%; overflow: visible; }
+
+  &__body { fill: $car-body; }
+  &__shade { fill: $car-shade; }
+  &__accent { fill: $car-accent; }
+  &__helmet { fill: $car-helmet; }
+  &__carbon { fill: $car-carbon; }
+  &__halo { fill: none; stroke: $car-carbon; stroke-width: 3; stroke-linecap: round; }
+  &__shadow { fill: $lens-shadow; opacity: 0.35; }
+  &__tyre { fill: $car-tyre; }
+  &__band { fill: none; stroke: $car-tyre-ring; stroke-width: 1.6; stroke-dasharray: 17 9.7; }
+  &__rim { fill: $car-rim; }
+  &__spokes { stroke: $car-carbon; stroke-width: 1.6; }
+
+  // Revving: --rev goes from 1 to 6 as the lights come on (set in site.js)
+  &__chassis {
+    .is-ready & { animation: start-car-shake 0.09s linear infinite alternate; }
+    .is-racing & { transform: rotate(-1.6deg); transform-origin: 58px 68px; transition: transform 0.12s ease-out; }
+  }
+  &__wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    .is-ready & { animation: start-car-roll 0.6s cubic-bezier(0.15, 0.7, 0.3, 1); }
+    .is-ready &--back { animation: start-car-roll 0.24s linear infinite; } // spinning on the spot
+    .is-racing & { animation: start-car-roll 0.16s linear infinite; }
+  }
+}
+
+@keyframes start-car-shake {
+  from { transform: translate(calc(var(--rev, 1) * -0.09px), calc(var(--rev, 1) * 0.12px)); }
+  to { transform: translate(calc(var(--rev, 1) * 0.09px), calc(var(--rev, 1) * -0.12px)); }
+}
+@keyframes start-car-roll {
+  to { transform: rotate(360deg); }
+}
+
+// Burnout smoke. It isn't part of the car, so it hangs in the air after the car has gone.
+.start-smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2rem;
+  margin-left: -5.2rem; // where the back tyre meets the road
+
+  // On the grid: thicker with every pair of lights, then it thins out once the car leaves
+  &--grid {
+    opacity: 0;
+    transform-origin: 0 0;
+    .is-ready & {
+      opacity: calc((var(--rev, 1) - 1) * 0.2);
+      transform: scale(calc(0.45 + var(--rev, 1) * 0.1));
+      transition: opacity 0.5s, transform 0.7s ease-out;
+    }
+    .is-racing & { transform: scale(1.15); transition: opacity 1.3s ease-in, transform 1.3s ease-out; }
+  }
+  &--grid i { animation: start-smoke-puff 1.3s linear infinite; }
+  .is-racing &--launch i { animation: start-smoke-puff 1.1s ease-out both; }
+
+  // Each puff's drift and timing are set in site.js
+  i {
+    position: absolute;
+    left: var(--at, 0);
+    bottom: -2.4rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-left: -2.75rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, $car-smoke, rgba($car-smoke, 0.75) 45%, rgba($car-smoke, 0));
+    opacity: 0;
+    animation-delay: var(--delay) !important;
+  }
+}
+
+@keyframes start-smoke-puff {
+  from { opacity: 0; transform: scale(0.25); }
+  10% { opacity: var(--thick, 0.95); }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(var(--grow, 1.2)); }
+}
