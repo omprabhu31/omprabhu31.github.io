@@ -24,22 +24,6 @@ So far, it has beaten the bosses of the first two areas and reached the third. T
 
 **See more:** [Code and latest progress on GitHub](https://github.com/omprabhu31/hades-agent)
 
-<h2>Plip</h2>
-<p class="project-meta">Desktop pet for Claude Code | Nov 2026</p>
-
-Plip is a tiny pixel-art water droplet that keeps you company while you work with [Claude Code](https://claude.com/product/claude-code), an AI coding assistant. It splashes about while Claude works, cheers when a task is done, gets a little rain cloud when something goes wrong and loves being petted.
-
-On a Mac, Plip can also float on top of all your windows. You can chat with Claude by hovering over it, and if you play something in Apple Music, it dances :)
-
-<figure class="project-figure">
-<img src="/assets/img/plip-moods.png" width="1180" height="240" alt="Six drawings of Plip, a blue water droplet with a face, looking idle, busy, happy, sad, sleepy and loved">
-<figcaption>Plip’s moods, which change with what Claude is doing.</figcaption>
-</figure>
-
-**Made with:** TypeScript and Swift
-
-**See more:** [Code and install steps on GitHub](https://github.com/omprabhu31/plip-pet)
-
 <h2>Elliot</h2>
 <p class="project-meta">HackTheBurgh, 2nd place in the Wordsmith.AI track | Nov 2026</p>
 
@@ -57,6 +41,22 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 **Made with:** TypeScript, Next.js, Playwright, OpenAI models and Qwen3
 
 **See more:** [Code and screenshots on GitHub](https://github.com/TarunTomar122/hacktheburgh-agent)
+
+<h2>Plip</h2>
+<p class="project-meta">Desktop pet for Claude Code | Nov 2026</p>
+
+Plip is a tiny pixel-art water droplet that keeps you company while you work with [Claude Code](https://claude.com/product/claude-code), an AI coding assistant. It splashes about while Claude works, cheers when a task is done, gets a little rain cloud when something goes wrong and loves being petted.
+
+On a Mac, Plip can also float on top of all your windows. You can chat with Claude by hovering over it, and if you play something in Apple Music, it dances 🕺 :)
+
+<figure class="project-figure">
+<img src="/assets/img/plip-moods.png" width="1180" height="240" alt="Six drawings of Plip, a blue water droplet with a face, looking idle, busy, happy, sad, sleepy and loved">
+<figcaption>Plip’s moods, which change with what Claude is doing.</figcaption>
+</figure>
+
+**Made with:** TypeScript and Swift
+
+**See more:** [Code and install steps on GitHub](https://github.com/omprabhu31/plip-pet)
 
 <h2>Teaching a car to drive itself</h2>
 <p class="project-meta">Master’s thesis, IIT Bombay | Jul 2023 - Jun 2024</p>
