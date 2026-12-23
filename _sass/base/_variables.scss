@@ -52,7 +52,7 @@ $arcade-glow: #1abc9c !default;
 $arcade-blink: #ffd166 !default;
 
 // Formula 1 start gantry (includes/_start_gantry.scss), the same in both themes
-$gantry-pole: #8b929e !default;
+$gantry-pole: #5f6573 !default;
 $gantry-unit: #14151a !default;
 $gantry-edge: #3b3e49 !default;
 $lens-orange-off: #3d2f1c !default;
@@ -67,11 +67,15 @@ $car-body: #dc0a14 !default;
 $car-shade: #a3060d !default;
 $car-accent: #fff !default;
 $car-helmet: #ffe100 !default;
-$car-tyre-ring: #ff3b30 !default; // red marks the soft tyres
+$car-tyre-ring: #ffd400 !default; // yellow marks the medium tyres
 $car-carbon: #1c1e26 !default;
 $car-tyre: #111217 !default;
-$car-rim: #8b929e !default;
-$car-smoke: #9da8b3 !default;
+$car-rim: #2b2e38 !default;
+$car-rim-spoke: #8b929e !default;
+$car-edge: #565c69 !default;
+$car-shine: #ff5a55 !default;
+$car-smoke: #eef1f4 !default;
+$start-backdrop: rgba(75, 80, 91, 0.5) !default; // the page dims to grey behind the lights and the car
 
 // Everyone starts in light mode, whatever their device setting. The switch sets data-theme on <html>.
 :root { @include light-colours; }
