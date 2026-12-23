@@ -5,7 +5,9 @@ $menu-motion: 0.2s ease-out;
 .site-header .theme-toggle:hover { color: var(--link); }
 
 .site-header {
-  @extend %column;
+  // As wide as the screen, so its background can be too, with the content lined up to the page's column
+  padding-left: unquote("max(#{$gutter}, calc((100% - #{$column-width}) / 2))");
+  padding-right: unquote("max(#{$gutter}, calc((100% - #{$column-width}) / 2))");
   position: relative;
   z-index: 5; // menu text stays in front of the start gantry's rods
   display: flex;
@@ -23,6 +25,29 @@ $menu-motion: 0.2s ease-out;
     font: inherit;
     cursor: pointer;
   }
+
+  // Further down the page, the header slides in on scrolling up and away on scrolling down (assets/js/site.js)
+  &.is-pinned {
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: -1px; // the line mustn't move the page
+    background: var(--background);
+    transition: transform $menu-motion;
+
+    // Dims along with the rest of the page during the start (_start_car.scss)
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: $start-backdrop;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+  }
+  &.is-away { transform: translateY(-100%); }
+  .is-starting &.is-pinned::before { opacity: 1; }
 }
 
 .site-title {
@@ -161,6 +186,10 @@ $menu-motion: 0.2s ease-out;
     a { display: block; padding: 0.45rem 0; }
     .nav-group__links { padding-left: 1rem; }
   }
+  .is-pinned .site-nav { // the page can't be scrolled to reach the end of a long menu here
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
   .no-js .site-nav { position: static; width: 100%; }
   .nav-group > button {
     padding: 0.45rem 0;
@@ -175,6 +204,7 @@ $menu-motion: 0.2s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header.is-pinned { transition: none; }
   .nav-group > button::after,
   .nav-group .nav-group__links { transition: none; }
   .menu-button[aria-expanded='true'] + .site-nav { animation: none; }
