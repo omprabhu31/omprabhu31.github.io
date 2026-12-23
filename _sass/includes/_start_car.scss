@@ -16,6 +16,19 @@
   &.is-leaving { opacity: 0; transition: opacity 0.25s; } // the start was skipped
 }
 
+// Dims the page behind the lights and the car, and clears at lights out
+.start-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3; // under the lights, the car and the menu
+  background: $start-backdrop;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease-in-out;
+
+  .start-track.is-ready:not(.is-leaving) + & { opacity: 1; }
+}
+
 .start-car {
   position: absolute;
   bottom: 3rem;
@@ -34,12 +47,18 @@
   &__accent { fill: $car-accent; }
   &__helmet { fill: $car-helmet; }
   &__carbon { fill: $car-carbon; }
+  &__edge { fill: none; stroke: $car-edge; stroke-width: 1; } // lines that show up on the carbon
+  &__spine { fill: none; stroke: $car-carbon; stroke-width: 1.3; stroke-linecap: round; } // keeps the white cover visible on a light page
+  &__fold { fill: none; stroke: $car-rim-spoke; stroke-width: 1.2; stroke-linecap: round; }
+  &__shine { fill: none; stroke: $car-shine; stroke-width: 1.4; stroke-linecap: round; }
+  &__number { fill: none; stroke: $car-body; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   &__halo { fill: none; stroke: $car-carbon; stroke-width: 3; stroke-linecap: round; }
   &__shadow { fill: $lens-shadow; opacity: 0.35; }
   &__tyre { fill: $car-tyre; }
-  &__band { fill: none; stroke: $car-tyre-ring; stroke-width: 1.6; stroke-dasharray: 17 9.7; }
+  &__band { fill: none; stroke: $car-tyre-ring; stroke-width: 1.6; stroke-dasharray: 27 15.7; }
   &__rim { fill: $car-rim; }
-  &__spokes { stroke: $car-carbon; stroke-width: 1.6; }
+  &__spokes { stroke: $car-rim-spoke; stroke-width: 1.5; }
+  &__hub { fill: $car-body; }
 
   // Revving: --rev goes from 1 to 6 as the lights come on (set in site.js)
   &__chassis {
@@ -68,15 +87,15 @@
   position: absolute;
   left: 50%;
   bottom: 3.2rem;
-  margin-left: -5.2rem; // where the back tyre meets the road
+  margin-left: -6rem; // where the back tyre meets the road
 
   // On the grid: thicker with every pair of lights, then it thins out once the car leaves
   &--grid {
     opacity: 0;
     transform-origin: 0 0;
     .is-ready & {
-      opacity: calc((var(--rev, 1) - 1) * 0.2);
-      transform: scale(calc(0.45 + var(--rev, 1) * 0.1));
+      opacity: calc((var(--rev, 1) - 1) * 0.25);
+      transform: scale(calc(0.6 + var(--rev, 1) * 0.09));
       transition: opacity 0.5s, transform 0.7s ease-out;
     }
     .is-racing & { transform: scale(1.15); transition: opacity 1.3s ease-in, transform 1.3s ease-out; }
@@ -88,12 +107,12 @@
   i {
     position: absolute;
     left: var(--at, 0);
-    bottom: -2.4rem;
-    width: 5.5rem;
-    height: 5.5rem;
-    margin-left: -2.75rem;
+    bottom: -2.8rem;
+    width: 6.5rem;
+    height: 6.5rem;
+    margin-left: -3.25rem;
     border-radius: 50%;
-    background: radial-gradient(closest-side, $car-smoke, rgba($car-smoke, 0.75) 45%, rgba($car-smoke, 0));
+    background: radial-gradient(closest-side, $car-smoke, rgba($car-smoke, 0.8) 50%, rgba($car-smoke, 0));
     opacity: 0;
     animation-delay: var(--delay) !important;
   }
