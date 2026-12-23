@@ -26,7 +26,7 @@
   pointer-events: none;
   transition: opacity 0.6s ease-in-out;
 
-  .start-track.is-ready:not(.is-leaving) + & { opacity: 1; }
+  .is-starting & { opacity: 1; }
 }
 
 .start-car {

@@ -11,6 +11,7 @@
 }
 html {
   background: var(--background);
+  scroll-padding-top: 6rem; // links to a spot on the page stop clear of the header, which may be showing
 }
 
 // Switching between light and dark fades every colour together. Browsers can only fade a variable

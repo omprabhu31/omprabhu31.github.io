@@ -1,4 +1,4 @@
-// Header behaviour: the light/dark switch, the drop-down menus and the phone menu.
+// Header behaviour: the light/dark switch, the drop-down menus, the phone menu and showing it on scrolling up.
 (function () {
   var root = document.documentElement;
 
@@ -88,7 +88,7 @@
       '</g>' + wheel(58, ' start-car__wheel--back') + wheel(234, '') +
       '</svg>' + '</div>' + smoke('grid');
     document.body.appendChild(track);
-    var backdrop = document.createElement('div'); // right after the track, whose classes show and hide it
+    var backdrop = document.createElement('div'); // shown by is-starting, below
     backdrop.className = 'start-backdrop';
     document.body.appendChild(backdrop);
     track.getBoundingClientRect(); // place both first, so the car rolls in and the backdrop fades in
@@ -101,9 +101,11 @@
     rev(1);
     track.getBoundingClientRect();
     track.classList.add('is-ready');
+    root.classList.add('is-starting'); // the page dims
   }
   function carLeaves(how, time) {
     track.classList.add(how);
+    root.classList.remove('is-starting');
     if (how === 'is-racing') track.classList.remove('is-ready');
     clearTrack = setTimeout(function () { track.className = 'start-track'; }, time);
   }
@@ -251,4 +253,33 @@
     if (openButton.parentNode.contains(document.activeElement)) openButton.focus();
     setOpen(openButton, false);
   });
+
+  // Further down the page, scrolling up brings the header back and scrolling down puts it away.
+  // Near the top it is just part of the page. Styles: is-pinned and is-away in _header.scss.
+  var MIN_SCROLL = 8; // px, so that a shaky finger doesn't set it off
+  var lastY = 0, turnedAt = 0, goingUp = false;
+
+  function menuOpen() { return isOpen(menuButton) || groupButtons.some(isOpen); }
+  function inUse() { return menuOpen() || !!header.querySelector(':focus-visible'); }
+  function pin() { // out of sight, ready to slide in
+    header.style.transition = 'none';
+    header.classList.add('is-pinned', 'is-away');
+    header.getBoundingClientRect();
+    header.style.transition = '';
+  }
+  function onScroll() {
+    // Phones bounce past both ends of the page, which isn't the reader changing direction
+    var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+    if (y !== lastY && y < lastY !== goingUp) {
+      goingUp = y < lastY;
+      turnedAt = lastY;
+    }
+    lastY = y;
+    if (y === 0) header.classList.remove('is-pinned', 'is-away');
+    else if (!header.classList.contains('is-pinned')) { if (y > header.offsetHeight && !menuOpen()) pin(); }
+    else if (Math.abs(y - turnedAt) >= MIN_SCROLL && (goingUp || !inUse())) header.classList.toggle('is-away', !goingUp);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  header.addEventListener('focusin', function () { header.classList.remove('is-away'); }); // reached with the keyboard
+  onScroll(); // the page can load already scrolled
 })();
