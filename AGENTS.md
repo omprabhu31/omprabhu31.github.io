@@ -19,10 +19,9 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`, `journey-timeline`, `journey-recent`, `visitor-counter`) |
 | `_sass/` | Theme styles; colours (light and dark), fonts, column width and breakpoint live in `_sass/base/_variables.scss` |
 | `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start, generated in code - never add F1's own recordings, its rules don't allow copying them; KaTeX init, search) |
-| `_posts/` | One old post from 2020. New posts go on the user's Substack, not here (user instruction, 2026-12-23) |
 | `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
 | `about.md`, `contact.md` | Top-level pages |
-| `blog.html` | Only forwards the old `/blog/` address to Substack |
+| `blog.html` | Only forwards the old `/blog/` address to Substack. There is no blog here: posts go on the user's Substack (user instruction, 2026-12-23) |
 | `projects.md` | Projects page (`/projects/`): AI and data projects, newest first. Game projects live in the gamedev repo. Take facts from the CV or the project's own repo, and only add coursework the user is allowed to share |
 | `_data/nav.yml` | Header menu links and drop-downs, in order |
 | `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`) and "Lately" on the home page (newest 4, `_includes/journey-recent.html`). Keep it in step with the CV |
