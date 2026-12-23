@@ -22,7 +22,8 @@
   // pair of reds at a time, a random hold, then lights out. The real one takes 1 second
   // per pair and holds for 0.2 to 3 seconds; this is a little quicker, with a hold that varies less.
   // Using the switch again, or pressing Escape, skips to the end without the engines launching.
-  // Going back to light is instant and silent. The sound is made in start_sound.js.
+  // Going back to light has no lights or sound. Either way, the colours fade (_sass/base/_global.scss).
+  // The sound is made in start_sound.js.
   var STEP = 700, HOLD_MIN = 500, HOLD_MAX = 1500; // ms
   var gantry = null, units = [], timer = null, retract = null;
   var audio = null, sound = null, soundEnd = null;

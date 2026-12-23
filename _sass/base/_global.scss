@@ -12,6 +12,22 @@
 html {
   background: var(--background);
 }
+
+// Switching between light and dark fades every colour together. Browsers can only fade a variable
+// once they know it holds a colour, which is what @property says; older ones switch instantly.
+$theme-colours: background, surface, border, text, muted, link, selection, journey-work, journey-award;
+$theme-fade: ();
+@each $name in $theme-colours {
+  @property --#{$name} {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  $theme-fade: append($theme-fade, unquote('--#{$name} 0.6s ease-in-out'), comma);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { transition: $theme-fade; }
+}
 ::selection {
   background: var(--selection);
 }
