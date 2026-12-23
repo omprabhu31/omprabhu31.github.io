@@ -18,6 +18,8 @@ For now, it plays by a set of written rules. I'm also working on getting it to l
 
 **Made with:** Python, PyTorch and Lua
 
+**Read the story:** [There is no escape (so I asked some AI agents to try)](https://darthdumpy.substack.com/p/there-is-no-escape-so-i-asked-some), on my Substack
+
 **See more:** [Code and latest progress on GitHub](https://github.com/omprabhu31/hades-agent)
 
 <h2>Elliot</h2>
