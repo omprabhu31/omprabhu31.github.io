@@ -47,7 +47,7 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 
 For my thesis, I worked on getting a simulated car to follow a road and steer around anything in its way. My advisor was Prof. Avinash Bhardwaj. I did it in two stages:
 
-* **Planning ahead.** In simple 2D simulations, the car predicts its next few moments, picks the best way to steer, then does it all again. This is called model predictive control, and it followed the planned path with up to 98.72% accuracy.
+* **Planning ahead.** In simple 2D simulations, the car plans its next few actions, takes the first one, then does it all again. This is called model predictive control, and it followed the planned path with up to 98.72% accuracy.
 * **Learning by trial and error.** I later moved to CARLA, a 3D driving simulator. Here, the car watched the road through a camera and learned "permissible" routes by earning rewards for driving well. Its best lane-keeping rate was 92.47%, over 1,000 rounds on a racetrack.
 
 <figure class="project-figure project-figure--small">
