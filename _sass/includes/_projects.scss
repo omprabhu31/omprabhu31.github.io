@@ -13,7 +13,7 @@ h2 + .project-meta {
     height: auto;
     border: 1px solid var(--border);
     border-radius: $radius;
-    background: #fff; // the pictures are drawn for a white page, in both themes
+    background: $picture-background;
   }
   figcaption {
     margin-top: 0.6em;

@@ -41,6 +41,9 @@ $breakpoint: 760px !default;     // below this: phone layout
 $code-background: #fff !default;
 $code-text: #222 !default;
 
+// Pictures on the Projects page are drawn for a white page, in both themes
+$picture-background: #fff !default;
+
 // Arcade visitor counter on the home page, the same in both themes
 $arcade-screen: #070819 !default;
 $arcade-caption: #a4ecdf !default;
