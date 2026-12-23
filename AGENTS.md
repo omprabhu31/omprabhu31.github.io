@@ -22,6 +22,7 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
 | `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
 | `about.md`, `blog.md`, `contact.md` | Top-level pages |
+| `projects.md` | Projects page (`/projects/`): AI and data projects, newest first. Game projects live in the gamedev repo. Take facts from the CV or the project's own repo, and only add coursework the user is allowed to share |
 | `_data/nav.yml` | Header menu links and drop-downs, in order |
 | `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`) and "Lately" on the home page (newest 4, `_includes/journey-recent.html`). Keep it in step with the CV |
 | `academics/courses.md` | Course list, grouped by semester |

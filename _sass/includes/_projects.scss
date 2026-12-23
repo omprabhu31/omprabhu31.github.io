@@ -1,0 +1,24 @@
+/* --- Projects page: the line under each project's name, and its picture --- */
+h2 + .project-meta {
+  margin-top: -0.5em; // sits close to the name above it
+  color: var(--muted);
+}
+
+.project-figure {
+  margin: 1.5em 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: $radius;
+    background: #fff; // the pictures are drawn for a white page, in both themes
+  }
+  figcaption {
+    margin-top: 0.6em;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+}
+.project-figure--small { max-width: 32rem; } // for pictures too small to fill the column
