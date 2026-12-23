@@ -7,6 +7,19 @@ hide: true
 
 Some things I've built with AI and data. If you're here for the games, those are on my [gamedev projects](/gamedev/projects/) page.
 
+<h2>Hades agent</h2>
+<p class="project-meta">In progress | Started Nov 2026</p>
+
+[Hades](https://www.supergiantgames.com/games/hades/) is a video game where you fight your way out of the Greek underworld, one room at a time. I'm building an agent that plays it on its own. It uses the keyboard and mouse, and only gets information that a human player could see on screen.
+
+So far, it has beaten the bosses of the first two areas and reached the boss of the third. The goal is to beat Hades himself at the very end, without the game's easier "God Mode".
+
+For now, it plays by a set of written rules. I'm also working on getting it to learn from experience, but that hasn't clearly beaten the rules yet.
+
+**Made with:** Python, PyTorch and Lua
+
+**See more:** [Code and latest progress on GitHub](https://github.com/omprabhu31/hades-agent)
+
 <h2>Elliot</h2>
 <p class="project-meta">HackTheBurgh, 2nd place in the Wordsmith.AI track | Nov 2026</p>
 
@@ -39,7 +52,7 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 For my thesis, I worked on getting a simulated car to follow a road and steer around anything in its way. My advisor was Prof. Avinash Bhardwaj. I did it in two stages:
 
 * **Planning ahead.** I started with simple 2D simulations. The car works out where it will be over the next few moments, picks the best way to steer, then does it all again a moment later. It followed its planned path with up to 98.72% accuracy. This is called model predictive control.
-* **Learning by trial and error.** I later moved to a 3D world, using a driving simulator called CARLA. Here, the car had to learn which routes were "permissible", meaning the ones it was allowed to take. It watched the road through a camera and earned rewards for driving well. Over 1,000 rounds of practice on a racetrack, its best lane-keeping rate was 92.47%. This is called reinforcement learning.
+* **Learning by trial and error.** I later moved to a 3D world, using a driving simulator called CARLA. Here, the car had to learn which routes were "permissible", meaning the ones it was allowed to take. It watched the road through a camera and earned rewards for driving well. Over 1,000 rounds of practice on a racetrack, its best lane-keeping rate was 92.47%.
 
 <figure class="project-figure project-figure--small">
 <img src="/assets/img/thesis-obstacle-avoidance.png" width="512" height="407" alt="Bird's-eye view of a winding track, with a yellow car steering around a blue square">
