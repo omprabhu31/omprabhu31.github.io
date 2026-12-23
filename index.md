@@ -51,5 +51,5 @@ The layout is inspired by the websites of [Aryaman Maithani](https://aryamanmait
 
 {% include visitor-counter.html %}
 
-(Counting since August 9, 2020. Each visitor is counted once per visit, however many pages they look at.)
+(Counting since August 9, 2020. Each page you look at counts once per visit. New visits can take a few hours to show up.)
 </section>
