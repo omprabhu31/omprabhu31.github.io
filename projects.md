@@ -10,13 +10,11 @@ Some things I've built with AI and data. If you're here for the games, those are
 <h2>Hades agent</h2>
 <p class="project-meta">In progress | Started Nov 2026</p>
 
-[Hades](https://www.supergiantgames.com/games/hades/) is a roguelike video game where you fight your way out of the Greek underworld, one room at a time. I'm building an agent that plays it on its own. It uses the keyboard and mouse, and only gets information that a human player could see on screen.
+[Hades](https://www.supergiantgames.com/games/hades/) is a roguelike video game where you fight your way out of the Greek underworld, one room at a time. I'm building an agent that plays it on its own, using the keyboard and mouse and only what a human player could see on screen.
 
-**No two attempts are the same**, hence the agent cannot memorise a winning route. The rooms, enemies, power-ups and shop items are random every time, and so are some of the bosses.
+No two attempts are the same, hence the agent cannot memorise a winning route. The rooms, enemies, power-ups, shop items and even some of the bosses are random every time.
 
-So far, it has beaten the bosses of the first two areas and reached the boss of the third. The goal is to beat Hades himself at the very end, without the game's easier "God Mode".
-
-For now, it plays by a set of written rules. I'm also working on getting it to learn from experience, but that hasn't clearly beaten the rules yet.
+So far, it has beaten the bosses of the first two areas and reached the third. The goal is to beat Hades himself, without the game's easier "God Mode". For now it follows written rules, but I'm also working on getting it to learn from experience.
 
 **Made with:** Python, PyTorch and Lua
 
