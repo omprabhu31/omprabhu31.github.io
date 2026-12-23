@@ -57,4 +57,4 @@ For my thesis, I worked on getting a simulated car to follow a road and steer ar
 
 **Made with:** Python, MATLAB and Simulink, CARLA and OpenCV
 
-**See more:** [Code and report for the planning part on GitHub](https://github.com/omprabhu31/mpc_self_driving_cars). The simulation in the picture builds on [Multi-Purpose-MPC](https://github.com/matssteinweg/Multi-Purpose-MPC), an open project by another developer.
+**See more:** [Code and report for the planning part on GitHub](https://github.com/omprabhu31/mpc_self_driving_cars). The simulation in the picture is an early implementation that builds on [Multi-Purpose-MPC](https://github.com/matssteinweg/Multi-Purpose-MPC), an open project by another developer.
