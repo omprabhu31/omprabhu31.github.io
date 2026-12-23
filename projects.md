@@ -61,7 +61,7 @@ On a Mac, Plip can also float on top of all your windows. You can chat with Clau
 
 **See more:** [Code and install steps on GitHub](https://github.com/omprabhu31/plip-pet)
 
-<h2>Teaching a car to drive itself</h2>
+<h2>Path planning for self-driving cars</h2>
 <p class="project-meta">Master’s thesis, IIT Bombay | Jul 2023 - Jun 2024</p>
 
 For my thesis, I worked on getting a simulated car to follow a road and steer around anything in its way. My advisor was Prof. Avinash Bhardwaj. I did it in two stages:
