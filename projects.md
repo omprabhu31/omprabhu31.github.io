@@ -31,7 +31,7 @@ When medical treatment goes wrong, it takes a lot of legwork to find out who to 
 
 Nothing is sent without your OK, and the steps that deal with your health, money or identity use a local AI model that runs on your own computer.
 
-My team built it in 24 hours. In one recorded run with a made-up patient, it went from her story to three filled-in forms in 3 minutes and 14 seconds, using 26 websites along the way.
+My team built it in 24 hours. In one recorded run with a made-up patient, it went from their story to three filled-in forms in 3 minutes and 14 seconds, using 26 websites along the way.
 
 <figure class="project-figure">
 <img src="/assets/img/elliot-recorded-run.png" width="1110" height="345" alt="Elliot's timeline of a 3 minute 14 second run, with a row of coloured bars for each of the five agents">
