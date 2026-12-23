@@ -51,8 +51,11 @@ For my thesis, I worked on getting a simulated car to follow a road and steer ar
 * **Learning by trial and error.** I later moved to CARLA, a 3D driving simulator. Here, the car watched the road through a camera and learned "permissible" routes by earning rewards for driving well. Its best lane-keeping rate was 92.47%, over 1,000 rounds on a racetrack.
 
 <figure class="project-figure project-figure--small">
-<img src="/assets/img/thesis-obstacle-avoidance.png" width="512" height="407" alt="Bird's-eye view of a winding track, with a yellow car steering around a blue square">
-<figcaption>Planning ahead in action. The yellow car steers around the blue obstacles. The orange lines show the safe space, worked out a short way ahead as it drives.</figcaption>
+<picture>
+<source srcset="/assets/img/thesis-obstacle-avoidance.png" media="(prefers-reduced-motion: reduce)">
+<img src="/assets/img/thesis-obstacle-avoidance.gif" width="1024" height="814" loading="lazy" alt="Bird's-eye view of a winding track, with a yellow car driving a lap and steering around blue squares">
+</picture>
+<figcaption>Planning ahead in action. The yellow car steers around the blue obstacles, and the red dots show its plan. The orange lines show the safe space, worked out a short way ahead as it drives.</figcaption>
 </figure>
 
 **Made with:** Python, MATLAB and Simulink, CARLA and OpenCV
