@@ -40,14 +40,26 @@
     units = Array.prototype.slice.call(gantry.querySelectorAll('.start-gantry__unit'));
     gantry.getBoundingClientRect(); // place it off screen first, so it slides in
   }
+  // Tyre smoke: a cloud pouring off the back tyre on the grid, and a trail left behind at the launch
+  function smoke(where) {
+    var puffs = '', i;
+    for (i = 0; where === 'grid' && i < 18; i++) {
+      puffs += '<i style="--delay:' + (-i * 1.3 / 18).toFixed(2) + 's;--x:' + (-2.5 - i * 5 % 18 * 0.5).toFixed(1) +
+        'rem;--y:' + (-0.4 - i * 7 % 18 * 0.22).toFixed(1) + 'rem"></i>';
+    }
+    for (i = 0; where === 'launch' && i < 10; i++) { // timed to appear as the back tyre passes
+      puffs += '<i style="--at:' + i * 4 + 'vw;--delay:' + (0.18 * Math.sqrt(i)).toFixed(2) + 's;--x:' + (-3 + i % 3) +
+        'rem;--y:' + (-1.2 - i * 7 % 5 * 0.5).toFixed(1) + 'rem;--thick:' + (0.95 - i * 0.07).toFixed(2) + ';--grow:1.5"></i>';
+    }
+    return '<div class="start-smoke start-smoke--' + where + '">' + puffs + '</div>';
+  }
   function buildCar() {
     track = document.createElement('div');
     track.className = 'start-track';
     track.setAttribute('aria-hidden', 'true');
-    track.innerHTML = '<div class="start-car">' + // side view, facing right
+    track.innerHTML = smoke('launch') + '<div class="start-car">' + // side view, facing right
       '<svg viewBox="0 0 300 76">' +
       '<ellipse class="start-car__shadow" cx="150" cy="72" rx="146" ry="3.5"/>' +
-      '<g><ellipse class="start-car__smoke" cx="14" cy="52" rx="9" ry="6"/><ellipse class="start-car__smoke" cx="14" cy="50" rx="7" ry="5"/><ellipse class="start-car__smoke" cx="14" cy="54" rx="8" ry="5"/></g>' +
       '<g class="start-car__chassis">' +
       '<path class="start-car__carbon" d="M34 38l12 14h-7L27 38zM78 62h146l6 5H72z"/>' +
       '<path class="start-car__carbon" d="M150 34a8 8 0 0 1 16 0z"/>' +
@@ -60,9 +72,9 @@
       '<path class="start-car__body" d="M8 14h27q3 0 3 3v19q0 3-3 3H14q-3 0-4-3z"/><path class="start-car__accent" d="M8 14h27q3 0 3 3v3H8.8z"/>' +
       '<path class="start-car__carbon" d="M254 64h40q4 0 4 4v2h-44z"/><path class="start-car__accent" d="M282 56h12q4 0 4 4v8h-12z"/>' +
       '</g>' +
-      '<g class="start-car__wheel"><circle class="start-car__tyre" cx="58" cy="55" r="17"/><circle class="start-car__band" cx="58" cy="55" r="12.8"/><circle class="start-car__rim" cx="58" cy="55" r="9"/><path class="start-car__spokes" d="M58 46v18M49 55h18M51.6 48.6l12.8 12.8M51.6 61.4l12.8-12.8"/></g>' +
+      '<g class="start-car__wheel start-car__wheel--back"><circle class="start-car__tyre" cx="58" cy="55" r="17"/><circle class="start-car__band" cx="58" cy="55" r="12.8"/><circle class="start-car__rim" cx="58" cy="55" r="9"/><path class="start-car__spokes" d="M58 46v18M49 55h18M51.6 48.6l12.8 12.8M51.6 61.4l12.8-12.8"/></g>' +
       '<g class="start-car__wheel"><circle class="start-car__tyre" cx="234" cy="55" r="17"/><circle class="start-car__band" cx="234" cy="55" r="12.8"/><circle class="start-car__rim" cx="234" cy="55" r="9"/><path class="start-car__spokes" d="M234 46v18M225 55h18M227.6 48.6l12.8 12.8M227.6 61.4l12.8-12.8"/></g>' +
-      '</svg>' + '</div>';
+      '</svg>' + '</div>' + smoke('grid');
     document.body.appendChild(track);
   }
   function rev(level) { track.style.setProperty('--rev', level); }
@@ -125,7 +137,7 @@
   function launch() {
     if (sound) soundEnd = setTimeout(silence, sound.LAUNCH_LENGTH * 1000 + 300);
     lightsOut();
-    carLeaves('is-racing', 1000);
+    carLeaves('is-racing', 1900);
   }
   function skip() {
     silence();

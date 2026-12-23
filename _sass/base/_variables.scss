@@ -71,7 +71,7 @@ $car-tyre-ring: #ff3b30 !default; // red marks the soft tyres
 $car-carbon: #1c1e26 !default;
 $car-tyre: #111217 !default;
 $car-rim: #8b929e !default;
-$car-smoke: #a9b4be !default;
+$car-smoke: #9da8b3 !default;
 
 // Everyone starts in light mode, whatever their device setting. The switch sets data-theme on <html>.
 :root { @include light-colours; }
