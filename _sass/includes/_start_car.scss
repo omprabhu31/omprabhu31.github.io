@@ -1,0 +1,76 @@
+/* --- The Formula 1 car under the start lights (assets/js/site.js) ---
+   It rolls up as the lights come down, shakes harder with every pair of reds, and races off at
+   lights out. The strip it drives on is as wide as the screen and hides the car beyond its ends. */
+.start-track {
+  position: fixed;
+  top: 15.25rem; // just below the lights
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 6rem;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+
+  &.is-ready, &.is-racing { visibility: visible; }
+  &.is-leaving { opacity: 0; transition: opacity 0.25s; } // the start was skipped
+}
+
+.start-car {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 17rem;
+  margin-left: -8.5rem;
+  transform: translateX(calc(-50vw - 100%));
+
+  .is-ready & { transform: none; transition: transform 0.6s cubic-bezier(0.15, 0.7, 0.3, 1); }
+  .is-racing & { transform: translateX(calc(50vw + 100%)); transition: transform 0.8s cubic-bezier(0.4, 0, 0.9, 0.55); }
+
+  svg { display: block; width: 100%; overflow: visible; }
+
+  &__body { fill: $car-body; }
+  &__shade { fill: $car-shade; }
+  &__accent { fill: $car-accent; }
+  &__helmet { fill: $car-helmet; }
+  &__carbon { fill: $car-carbon; }
+  &__halo { fill: none; stroke: $car-carbon; stroke-width: 3; stroke-linecap: round; }
+  &__shadow { fill: $lens-shadow; opacity: 0.35; }
+  &__tyre { fill: $car-tyre; }
+  &__band { fill: none; stroke: $car-tyre-ring; stroke-width: 1.6; stroke-dasharray: 17 9.7; }
+  &__rim { fill: $car-rim; }
+  &__spokes { stroke: $car-carbon; stroke-width: 1.6; }
+  &__smoke { fill: $car-smoke; opacity: 0; }
+
+  // Revving: --rev goes from 1 to 6 as the lights come on (set in site.js)
+  &__chassis {
+    .is-ready & { animation: start-car-shake 0.09s linear infinite alternate; }
+    .is-racing & { transform: rotate(-1.6deg); transform-origin: 58px 68px; transition: transform 0.12s ease-out; }
+  }
+  &__wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    .is-ready & { animation: start-car-roll 0.6s cubic-bezier(0.15, 0.7, 0.3, 1); }
+    .is-racing & { animation: start-car-roll 0.16s linear infinite; }
+  }
+  &__smoke {
+    transform-box: fill-box;
+    transform-origin: right center;
+    .is-ready & { animation: start-car-puff 0.7s ease-out infinite; }
+    .is-ready &:nth-child(2) { animation-delay: 0.23s; }
+    .is-ready &:nth-child(3) { animation-delay: 0.46s; }
+    .is-racing & { animation: start-car-puff 0.3s ease-out infinite; }
+  }
+}
+
+@keyframes start-car-shake {
+  from { transform: translate(calc(var(--rev, 1) * -0.09px), calc(var(--rev, 1) * 0.12px)); }
+  to { transform: translate(calc(var(--rev, 1) * 0.09px), calc(var(--rev, 1) * -0.12px)); }
+}
+@keyframes start-car-roll {
+  to { transform: rotate(360deg); }
+}
+@keyframes start-car-puff {
+  from { opacity: calc(var(--rev, 1) * 0.09); transform: translateX(0) scale(0.4); }
+  to { opacity: 0; transform: translateX(-26px) scale(1.5); }
+}

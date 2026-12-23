@@ -62,6 +62,17 @@ $lens-red-on: #ff1e0f !default;
 $lens-red-core: #ff7a5c !default;
 $lens-shadow: rgba(0, 0, 0, 0.6) !default;
 
+// The car waiting under the lights (includes/_start_car.scss), in Ferrari colours, the same in both themes
+$car-body: #dc0a14 !default;
+$car-shade: #a3060d !default;
+$car-accent: #fff !default;
+$car-helmet: #ffe100 !default;
+$car-tyre-ring: #ff3b30 !default; // red marks the soft tyres
+$car-carbon: #1c1e26 !default;
+$car-tyre: #111217 !default;
+$car-rim: #8b929e !default;
+$car-smoke: #a9b4be !default;
+
 // Everyone starts in light mode, whatever their device setting. The switch sets data-theme on <html>.
 :root { @include light-colours; }
 :root[data-theme='dark'] { @include dark-colours; }
