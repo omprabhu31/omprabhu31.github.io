@@ -43,7 +43,7 @@ For my thesis, I worked on getting a simulated car to follow a road and steer ar
 
 <figure class="project-figure project-figure--small">
 <img src="/assets/img/thesis-obstacle-avoidance.png" width="512" height="407" alt="Bird's-eye view of a winding track, with a yellow car steering around a blue square">
-<figcaption>Planning ahead in action. The yellow car steers around the blue obstacles, and the orange lines mark the space it can safely use.</figcaption>
+<figcaption>Planning ahead in action. The yellow car steers around the blue obstacles. The orange lines show the safe space, worked out a short way ahead as it drives.</figcaption>
 </figure>
 
 **Made with:** Python, MATLAB and Simulink, the CARLA driving simulator and OpenCV
