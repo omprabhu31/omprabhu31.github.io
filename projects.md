@@ -36,16 +36,16 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 <h2>Teaching a car to drive itself</h2>
 <p class="project-meta">Master’s thesis, IIT Bombay | Jul 2023 - Jun 2024</p>
 
-For my thesis, I worked on getting a simulated car to follow a road and steer around anything in its way. My advisor was Prof. Avinash Bhardwaj. I tried two approaches:
+For my thesis, I worked on getting a simulated car to follow a road and steer around anything in its way. My advisor was Prof. Avinash Bhardwaj. I did it in two stages:
 
-* **Planning ahead.** The car works out where it will be over the next few moments, picks the best way to steer, then does it all again a moment later. It followed its planned path with up to 98.72% accuracy. This is called model predictive control.
-* **Learning by trial and error.** The car watched the road through a camera and earned rewards for driving well. Over 1,000 rounds of practice on a racetrack, its best lane-keeping rate was 92.47%. This is called reinforcement learning.
+* **Planning ahead.** I started with simple 2D simulations. The car works out where it will be over the next few moments, picks the best way to steer, then does it all again a moment later. It followed its planned path with up to 98.72% accuracy. This is called model predictive control.
+* **Learning by trial and error.** I later moved to a 3D world, using a driving simulator called CARLA. Here, the car had to learn which routes were "permissible", meaning the ones it was allowed to take. It watched the road through a camera and earned rewards for driving well. Over 1,000 rounds of practice on a racetrack, its best lane-keeping rate was 92.47%. This is called reinforcement learning.
 
 <figure class="project-figure project-figure--small">
 <img src="/assets/img/thesis-obstacle-avoidance.png" width="512" height="407" alt="Bird's-eye view of a winding track, with a yellow car steering around a blue square">
 <figcaption>Planning ahead in action. The yellow car steers around the blue obstacles. The orange lines show the safe space, worked out a short way ahead as it drives.</figcaption>
 </figure>
 
-**Made with:** Python, MATLAB and Simulink, the CARLA driving simulator and OpenCV
+**Made with:** Python, MATLAB and Simulink, CARLA and OpenCV
 
 **See more:** [Code and report for the planning part on GitHub](https://github.com/omprabhu31/mpc_self_driving_cars). The simulation in the picture builds on [Multi-Purpose-MPC](https://github.com/matssteinweg/Multi-Purpose-MPC), an open project by another developer.
