@@ -40,7 +40,7 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 
 **Made with:** TypeScript, Next.js, Playwright, OpenAI models and Qwen3
 
-**See more:** [Code and screenshots on GitHub](https://github.com/TarunTomar122/hacktheburgh-agent)
+**See more:** [Code and screenshots on GitHub](https://github.com/omprabhu31/hacktheburgh-agent)
 
 <h2 id="plip">Plip</h2>
 <p class="project-meta">Desktop pet for Claude Code | Nov 2026</p>
