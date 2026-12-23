@@ -35,8 +35,7 @@ hide: true
 <section markdown="1">
 <h2>Side quests</h2>
 
-* [Blog](/blog/) - Occasional posts on practically anything
-* [Substack](https://darthdumpy.substack.com/) - Where my newer posts go
+* [Substack](https://darthdumpy.substack.com/) - Occasional posts on practically anything
 </section>
 
 <section markdown="1">
