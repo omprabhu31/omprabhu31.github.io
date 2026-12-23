@@ -67,7 +67,7 @@ window.createStartSound = function (ctx) {
   engines.connect(distance).connect(out);
   distance.connect(echo).connect(gain(0.35)).connect(out);
   engines.gain.setValueAtTime(0, begin);
-  engines.gain.linearRampToValueAtTime(0.32, begin + FADE_IN);
+  engines.gain.linearRampToValueAtTime(0.3, begin + FADE_IN);
   distance.frequency.setValueAtTime(500, begin);
   distance.frequency.exponentialRampToValueAtTime(3500, begin + FADE_IN);
 
@@ -155,7 +155,7 @@ window.createStartSound = function (ctx) {
         });
       });
       engines.gain.cancelScheduledValues(when);
-      glide(engines.gain, 0.56, when, 0.05);
+      glide(engines.gain, 0.525, when, 0.05);
       glide(roar.gain, 0.6, when, 0.05);
       glide(distance.frequency, 6000, when, 0.05);
       glide(distance.frequency, 700, when + 1.6, 0.9);
