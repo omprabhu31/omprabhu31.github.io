@@ -14,7 +14,7 @@ Some things I've built with AI and data. If you're here for the games, those are
 
 No two attempts are the same, hence the agent cannot memorise a winning route. The rooms, enemies, power-ups, shop items and even some of the bosses are random every time.
 
-So far, it has beaten the bosses of the first two areas and reached the third. The goal is to beat Hades himself, without the game's easier "God Mode". For now it follows written rules, but I'm also working on getting it to learn from experience.
+So far, it has beaten the bosses of the first two areas and reached the third. The goal is to beat Hades himself. For now it follows written rules, but I'm also working on getting it to learn from experience.
 
 **Made with:** Python, PyTorch and Lua
 
