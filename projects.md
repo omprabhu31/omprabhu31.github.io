@@ -12,7 +12,7 @@ Some things I've built with AI and data. If you're here for the games, those are
 
 [Hades](https://www.supergiantgames.com/games/hades/) is a video game where you fight your way out of the Greek underworld, one room at a time. I'm building an agent that plays it on its own. It uses the keyboard and mouse, and only gets information that a human player could see on screen.
 
-This is much harder than it sounds, because **no two attempts are the same**. The rooms, enemies, power-ups and shop items are random every time, and so are some of the bosses. The agent can't memorise a winning route. It has to deal with whatever it finds.
+**No two attempts are the same.** The rooms, enemies, power-ups and shop items are random every time, and so are some of the bosses. The agent can't memorise a winning route. It has to deal with whatever it finds.
 
 So far, it has beaten the bosses of the first two areas and reached the boss of the third. The goal is to beat Hades himself at the very end, without the game's easier "God Mode".
 
