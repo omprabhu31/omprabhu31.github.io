@@ -19,7 +19,7 @@ hide: true
 <section markdown="1">
 <h2>Academics</h2>
 
-* [Resume](/resume.pdf) - Feel free to hit me up if you have something that might interest me :)
+* [CV](/resume.pdf) - Feel free to hit me up if you have something that might interest me :)
 * [Courses](/academics/courses/) - A list of courses that I took at IIT Bombay
 * [Notes](/academics/notes/) - Notes for some courses that I've (tried my best to) maintain
 </section>
