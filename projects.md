@@ -52,7 +52,7 @@ On a Mac, Plip can also float on top of all your windows. You can chat with Clau
 <figure class="project-figure">
 <picture>
 <source srcset="/assets/img/plip-moods.png" media="(prefers-reduced-motion: reduce)">
-<img src="/assets/img/plip-moods.gif" width="1104" height="644" loading="lazy" alt="Eight animated drawings of Plip, a blue water droplet with a face: idle, working, happy, sad, sleepy, loved, dancing and partying">
+<img src="/assets/img/plip-moods.gif" width="1104" height="644" loading="lazy" alt="Eight animated drawings of Plip, a blue water droplet with a face: idle, working, happy, sad, sleepy, loved, dancing and breakdancing">
 </picture>
 <figcaption>Plip’s six moods, plus two of its dances.</figcaption>
 </figure>
