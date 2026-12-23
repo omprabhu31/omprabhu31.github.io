@@ -27,19 +27,11 @@ So far, it has beaten the bosses of the first two areas and reached the third. T
 <h2>Elliot</h2>
 <p class="project-meta">HackTheBurgh, 2nd place in the Wordsmith.AI track | Nov 2026</p>
 
-When medical treatment goes wrong, getting help takes a lot of legwork. You have to find out who to complain to, whether you can get legal aid and which lawyers to ask. Elliot does that legwork for you.
+When medical treatment goes wrong, it takes a lot of legwork to find out who to complain to, whether you can get legal aid and which lawyers to ask. Elliot does that legwork for you. You tell it what happened in your own words, and a crew of five AI agents checks your legal aid options, finds law firms, looks up the medical guideline for your injury and fills in the firms' enquiry forms.
 
-You tell it what happened in your own words. A crew of five AI agents then searches the web for you, several at a time:
+Nothing is sent without your OK, and the steps that deal with your health, money or identity use an AI model that runs on your own computer.
 
-* **Elliot** leads the crew: it makes the plan and hands out the work
-* **Nell** goes through the official legal aid checker
-* **Robin** finds law firms and checks each one on its own website
-* **Iona** looks up the medical guideline for your injury
-* **Kit** fills in each firm's enquiry form, then stops before pressing Send
-
-You always get the final say, so nothing is sent without your OK. The steps that deal with your health, money or identity use an AI model that runs on your own computer.
-
-My team built it in 24 hours. In one recorded run with a made-up patient, it went from her story to three filled-in enquiry forms in 3 minutes and 14 seconds, using 26 websites along the way.
+My team built it in 24 hours. In one recorded run with a made-up patient, it went from her story to three filled-in forms in 3 minutes and 14 seconds, using 26 websites along the way.
 
 <figure class="project-figure">
 <img src="/assets/img/elliot-recorded-run.png" width="1110" height="345" alt="Elliot's timeline of a 3 minute 14 second run, with a row of coloured bars for each of the five agents">
