@@ -7,7 +7,7 @@
 
 <div class="arcade-counter">
   <div class="arcade-counter__caption">PLAYERS JOINED</div>
-  <div class="arcade-counter__score" id="arcade-counter-score" role="status">002,511</div>
+  <div class="arcade-counter__score" id="arcade-counter-score" role="status">002,590</div>
   <div class="arcade-counter__blink" aria-hidden="true">&#9654; PRESS START</div>
 </div>
 
@@ -16,9 +16,11 @@
   // Visitors counted by the previous (Elfsight) counter, 9 Aug 2020 to 19 Nov 2026.
   // GoatCounter started from zero, so its total is added on top of this.
   var BASELINE = 2511;
-  // Visitors to the home page ("/"), where this counter lives. The site-wide TOTAL endpoint
-  // stayed at 0 while per-page counts updated, so it isn't used.
-  var COUNTER_URL = 'https://omprabhu.goatcounter.com/counter//.json';
+  // Visits to every page added together (each page counts once per visit). GoatCounter only
+  // refreshes this number every few hours.
+  var COUNTER_URL = 'https://omprabhu.goatcounter.com/counter/TOTAL.json';
+  // Shown if GoatCounter can't be reached (e.g. an ad blocker): the total on 23 Dec 2026.
+  var FALLBACK = 2590;
   var el = document.getElementById('arcade-counter-score');
   if (!el) return;
 
@@ -46,11 +48,10 @@
     window.requestAnimationFrame(step);
   }
 
-  // If GoatCounter can't be reached (e.g. blocked by an ad blocker), fall back to the baseline.
   fetch(COUNTER_URL)
-    .then(function (r) { return r.ok ? r.json() : { count: '0' }; })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { return BASELINE + (parseInt(String(d.count).replace(/\D/g, ''), 10) || 0); })
-    .catch(function () { return BASELINE; })
+    .catch(function () { return FALLBACK; })
     .then(show);
 })();
 </script>
