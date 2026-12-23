@@ -47,11 +47,14 @@ My team built it in 24 hours. In one recorded run with a made-up patient, it wen
 
 Plip is a tiny pixel-art water droplet that keeps you company while you work with [Claude Code](https://claude.com/product/claude-code), an AI coding assistant. It splashes about while Claude works, cheers when a task is done, gets a little rain cloud when something goes wrong and loves being petted.
 
-On a Mac, Plip can also float on top of all your windows. You can chat with Claude by hovering over it, and if you play something in Apple Music, it dances 🕺 :)
+On a Mac, Plip can also float on top of all your windows. You can chat with Claude by hovering over it, and if you play something in Apple Music, it dances 🕺
 
 <figure class="project-figure">
-<img src="/assets/img/plip-moods.png" width="1180" height="240" alt="Six drawings of Plip, a blue water droplet with a face, looking idle, busy, happy, sad, sleepy and loved">
-<figcaption>Plip’s moods, which change with what Claude is doing.</figcaption>
+<picture>
+<source srcset="/assets/img/plip-moods.png" media="(prefers-reduced-motion: reduce)">
+<img src="/assets/img/plip-moods.gif" width="1104" height="644" loading="lazy" alt="Eight animated drawings of Plip, a blue water droplet with a face: idle, working, happy, sad, sleepy, loved, dancing and partying">
+</picture>
+<figcaption>Plip’s six moods, plus two of its dances.</figcaption>
 </figure>
 
 **Made with:** TypeScript and Swift
