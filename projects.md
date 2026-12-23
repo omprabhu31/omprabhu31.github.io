@@ -29,7 +29,7 @@ So far, it has beaten the bosses of the first two areas and reached the third. T
 
 When medical treatment goes wrong, it takes a lot of legwork to find out who to complain to, whether you can get legal aid and which lawyers to ask. Elliot does that legwork for you. You tell it what happened in your own words, and a crew of five AI agents checks your legal aid options, finds law firms, looks up the medical guideline for your injury and fills in the firms' enquiry forms.
 
-Nothing is sent without your OK, and the steps that deal with your health, money or identity use a local AI model.
+Nothing is sent without your OK, and the steps that deal with your health, money or identity use a local AI model that runs on your own computer.
 
 My team built it in 24 hours. In one recorded run with a made-up patient, it went from her story to three filled-in forms in 3 minutes and 14 seconds, using 26 websites along the way.
 
