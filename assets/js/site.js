@@ -259,9 +259,8 @@
   var MIN_SCROLL = 8; // px, so that a shaky finger doesn't set it off
   var lastY = 0, turnedAt = 0, goingUp = false;
 
-  function inUse() {
-    return isOpen(menuButton) || groupButtons.some(isOpen) || !!header.querySelector(':focus-visible');
-  }
+  function menuOpen() { return isOpen(menuButton) || groupButtons.some(isOpen); }
+  function inUse() { return menuOpen() || !!header.querySelector(':focus-visible'); }
   function pin() { // out of sight, ready to slide in
     header.style.transition = 'none';
     header.classList.add('is-pinned', 'is-away');
@@ -276,9 +275,8 @@
       turnedAt = lastY;
     }
     lastY = y;
-    var pinned = header.classList.contains('is-pinned'), away = header.classList.contains('is-away');
-    if (y === 0 || (away && y <= header.offsetHeight)) header.classList.remove('is-pinned', 'is-away');
-    else if (!pinned) { if (y > header.offsetHeight && !inUse()) pin(); }
+    if (y === 0) header.classList.remove('is-pinned', 'is-away');
+    else if (!header.classList.contains('is-pinned')) { if (y > header.offsetHeight && !menuOpen()) pin(); }
     else if (Math.abs(y - turnedAt) >= MIN_SCROLL && (goingUp || !inUse())) header.classList.toggle('is-away', !goingUp);
   }
   window.addEventListener('scroll', onScroll, { passive: true });

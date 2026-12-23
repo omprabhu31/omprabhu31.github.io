@@ -188,6 +188,7 @@ $menu-motion: 0.2s ease-out;
   }
   .is-pinned .site-nav { // the page can't be scrolled to reach the end of a long menu here
     max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem); // leaves out a phone browser's own toolbars
     overflow-y: auto;
   }
   .no-js .site-nav { position: static; width: 100%; }
