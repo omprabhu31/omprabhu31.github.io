@@ -15,13 +15,14 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 | Path | Purpose |
 | --- | --- |
 | `_config.yml` | Site config: title, nav/social settings, KaTeX toggle, pagination, plugins, `exclude` list |
-| `_layouts/` | Page templates (`default`, `home`, `page`, `post`, `blog`, `tags`) |
+| `_layouts/` | Page templates (`default`, `home`, `page`, `post`, `tags`) |
 | `_includes/` | Partials (`head`, `header`, `footer`, `icons`, `post_nav`, `disqus`, `tags_list`, `journey-timeline`, `journey-recent`, `visitor-counter`) |
 | `_sass/` | Theme styles; colours (light and dark), fonts, column width and breakpoint live in `_sass/base/_variables.scss` |
 | `assets/` | `css/main.scss` (Sass entry point), `img/` (photos, avatar), `js/` (`site.js`: menus, light/dark switch and the F1 start lights; `start_sound.js`: the sound for the start, generated in code - never add F1's own recordings, its rules don't allow copying them; KaTeX init, search) |
-| `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
+| `_posts/` | One old post from 2020. New posts go on the user's Substack, not here (user instruction, 2026-12-23) |
 | `index.md` | Home page (`layout: home`). `intro` in the front matter is the text beside the photo; each `<section markdown="1">` starts with an `<h2>`, which sits in the left column |
-| `about.md`, `blog.md`, `contact.md` | Top-level pages |
+| `about.md`, `contact.md` | Top-level pages |
+| `blog.html` | Only forwards the old `/blog/` address to Substack |
 | `projects.md` | Projects page (`/projects/`): AI and data projects, newest first. Game projects live in the gamedev repo. Take facts from the CV or the project's own repo, and only add coursework the user is allowed to share |
 | `_data/nav.yml` | Header menu links and drop-downs, in order |
 | `_data/journey.yml` | Entries for the career timeline on the About page (`_includes/journey-timeline.html`) and "Lately" on the home page (newest 4, `_includes/journey-recent.html`). Keep it in step with the CV |
@@ -49,9 +50,6 @@ Project rules for every agent working on this repo. `CLAUDE.md` imports this fil
 - Use `{{ site.baseurl }}` / `relative_url` in templates for internal links. In Markdown content, root-relative links (`/academics/courses/`) match existing style.
 - Content mixes Markdown and inline HTML (`<h3>`, `<ul><li>`, `<center>`). Follow the style of the file you're editing.
 - Website copy should always read well to an average person: short sentences, plain words, no unexplained jargon (user instruction, 2026-12-22).
-
-### Blog posts
-- `_posts/YYYY-MM-DD-slug.md`, with `layout: post`, `title`, and optionally `tags`.
 
 ### Courses page (`academics/courses.md`)
 - Add new semesters below the latest one: `<h4>Semester N (Season YYYY)</h4>` followed by a `<ul>` of `<li><a href="...">CODE - Course Name</a></li>`.
@@ -95,7 +93,7 @@ Before every commit:
 ### Google Forms used on the site
 Both are owned by the user's Google account; responses go there. Reuse them rather than creating new ones.
 - **Anonymous message** (`…/1FAIpQLSe1cNYSMjQDIuQBHMxn0FZAlslGAcqdmh1BdeW-A7CotFF6yQ/viewform`): footer (`_config.yml`), embedded on `contact.md` (with `?embedded=true`), and the notes pages under `academics/notes/*/`.
-- **Blog suggestions & feedback** (`…/1FAIpQLSc07E4VZhgkYpqSRcE-ur6TddJLVlG1HOHVgyIF0_xQf_1ukw/viewform`): `blog.md`.
+- **Blog suggestions & feedback** (`…/1FAIpQLSc07E4VZhgkYpqSRcE-ur6TddJLVlG1HOHVgyIF0_xQf_1ukw/viewform`): not linked anywhere since the blog page was removed.
 
 ## Git workflow (overrides the global default)
 
@@ -103,7 +101,7 @@ Both are owned by the user's Google account; responses go there. Reuse them rath
 
 | Size | Examples | What to do |
 | --- | --- | --- |
-| **Small** | Adding courses, notes, a blog post or an image; fixing typos or broken links; updating `resume.pdf`; copy edits on one page | Commit and push straight to the **current branch** (normally `master`, so it goes live). |
+| **Small** | Adding courses, notes or an image; fixing typos or broken links; updating `resume.pdf`; copy edits on one page | Commit and push straight to the **current branch** (normally `master`, so it goes live). |
 | **Bigger** | A new page or section following existing patterns; changes across many files; reorganising notes; new helper scripts | Branch `feature/<short-name>` from up-to-date `master`, commit and push as you go, verify, then merge into `master` and push. |
 | **Major** | Layout/template/theme/Sass changes; home page or nav changes; `_config.yml` changes; new site sections; removing, renaming or moving pages or permalinks; new JS, plugins or external services | As "bigger", but **don't merge**: push the branch, open a PR into `master` (`gh pr create`) and ask the user to review. Merge only after they approve. |
 
