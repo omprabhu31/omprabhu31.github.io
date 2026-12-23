@@ -27,7 +27,7 @@ So far, it has beaten the bosses of the first two areas and reached the third. T
 <h2>Elliot</h2>
 <p class="project-meta">HackTheBurgh, 2nd place in the Wordsmith.AI track | Nov 2026</p>
 
-When medical treatment goes wrong, it takes a lot of legwork to find out who to complain to, whether you can get legal aid and which lawyers to ask. Elliot does that legwork for you. You tell it what happened in your own words, and a crew of five AI agents checks your legal aid options, finds law firms, looks up the medical guideline for your injury and fills in the firms' enquiry forms.
+When medical treatment goes wrong, it takes a lot of legwork to find out who to complain to, whether you can get legal aid and which lawyers to ask. Elliot does that legwork for you. You tell it what happened in your own words, and a crew of AI agents checks your legal aid options, finds law firms, looks up the medical guideline for your injury and fills in the firms' enquiry forms.
 
 Nothing is sent without your OK, and the steps that deal with your health, money or identity use a local AI model that runs on your own computer.
 
