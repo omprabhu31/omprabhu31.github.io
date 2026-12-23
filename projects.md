@@ -5,7 +5,7 @@ permalink: /projects/
 hide: true
 ---
 
-Some things I've built with AI and data. If you're here for the games, those are on my [gamedev projects](/gamedev/projects/) page.
+Some things I've built with AI and data. If you're here for the games, those are on my [gamedev projects](/gamedev/projects/) page. If you want to give me more tokens, then [my anonymous inbox is always open](https://docs.google.com/forms/d/e/1FAIpQLSe1cNYSMjQDIuQBHMxn0FZAlslGAcqdmh1BdeW-A7CotFF6yQ/viewform) ;)
 
 <h2>Hades agent</h2>
 <p class="project-meta">In progress | Started Nov 2026</p>
