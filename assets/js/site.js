@@ -58,6 +58,24 @@
       '<circle class="start-car__tyre" r="17.5"/><circle class="start-car__band" r="13.6"/><circle class="start-car__rim" r="10.4"/>' +
       '<path class="start-car__spokes" d="M0-9.5v19M-9.5 0h19M-6.7-6.7L6.7 6.7M-6.7 6.7L6.7-6.7"/><circle class="start-car__hub" r="2.6"/></g></g>';
   }
+  // One of these is picked for each start; their colours are in _sass/base/_variables.scss
+  var CARS = [['ferrari', '14'], ['red-bull', '33'], ['mercedes', '44'], ['mclaren', '27']];
+  var DIGITS = { // drawn as lines, 6 wide and 10 tall
+    1: 'M1 2.2L4 0V10',
+    2: 'M.3 2.6C.6-.8 6-.8 5.8 2.8 5.7 5 2.5 7 .2 10H6',
+    3: 'M.4 1.2C2-.6 5.8-.2 5.6 2.6 5.5 4.4 4 4.8 2.4 4.8 4.4 4.8 6 5.6 6 7.4 5.9 10.4 1.8 10.8 0 8.6',
+    4: 'M4.4 10V0L0 7H6.2',
+    7: 'M0 0H6L2.2 10'
+  };
+  var car = null;
+  function pickCar() {
+    var others = CARS.filter(function (c) { return c !== car; }); // never the same one twice in a row
+    car = others[Math.floor(Math.random() * others.length)];
+    track.querySelector('.start-car').className = 'start-car start-car--' + car[0];
+    track.querySelectorAll('.start-car__number path').forEach(function (path, i) {
+      path.setAttribute('d', DIGITS[car[1][i]]);
+    });
+  }
   function buildCar() {
     track = document.createElement('div');
     track.className = 'start-track';
@@ -70,21 +88,22 @@
       '<path class="start-car__carbon" d="M66 48L84 48 172 47 242 50 290 59 252 61 212 59 209 69H92Q78 68 66 60z"/>' +
       '<path class="start-car__edge" d="M97 65.5H207M181 53l-4 10M190 53l-4 10M199 54l-4 9"/>' +
       // Rear wing
-      '<path class="start-car__carbon" d="M22 21h33q2 0 2 2v7l-5 3v24H40L36 45H20V23q0-2 2-2z"/><path class="start-car__edge" d="M22 27.5h33M37 45l12-9"/><path class="start-car__body" d="M20 41h17l1.5 4H20z"/>' +
+      '<path class="start-car__carbon" d="M22 21h33q2 0 2 2v7l-5 3v24H40L36 45H20V23q0-2 2-2z"/><path class="start-car__edge" d="M22 27.5h33M37 45l12-9"/><path class="start-car__trim" d="M20 41h17l1.5 4H20z"/>' +
       // Driver, behind the cockpit side
       '<path class="start-car__carbon" d="M146 35q1-7 8-7.5l2 8z"/><path class="start-car__helmet" d="M152.5 33a8.3 8.3 0 0 1 16.5 0l-1 4h-15z"/><path class="start-car__carbon" d="M161 28.5h7.200l.8 4.5h-8z"/>' +
-      // White engine cover, with the camera on top of the air intake
+      // Engine cover, with the camera on top of the air intake
       '<path class="start-car__carbon" d="M131 11.5h9q1.5 0 1.5 1.5v2h-10.5zM135 14h3v5h-3zM138 17.5h5q3.5 7 4 16.5H138z"/><path class="start-car__accent" d="M64 40C65 31 72 27 84 25 104 22 122 22 131 17q5-1.5 10 .5 2.5 6 3 14.5L150 37 130 47z"/><path class="start-car__spine" d="M64 38C66 31 72 27 84 25 104 22 122 22 131 17q5-1.5 9 .5"/><path class="start-car__fold" d="M122 27q9-1 15-4"/>' +
-      // Red side and nose
+      // Side and nose, with a coloured nose tip and a stripe along the bottom
       '<path class="start-car__body" d="M62 37.5C76 34 90 35 102 40 118 46 130 43 143 34.5Q147 32.5 152 33.5L188 35C214 36.5 236 40 254 45 272 50 285 54.5 293 60 278 59.5 258 56 242 53.5L186 50.5 179 50C174 51 173 60 162 60.5H104C88 60 82 49 62 46z"/>' +
       '<path class="start-car__shade" d="M179 50C174 51 173 60 162 60.5H104C96 60 90 57 84.5 53.5 110 57.5 150 56 166 48.5zM179 50L186 50.5 242 53.5C258 56 278 59.5 293 60 276 54 250 50.5 232 49 212 47.5 196 47.5 181 46.5z"/>' +
       '<path class="start-car__carbon" d="M165 41.5Q174 39.5 181 40.5 183.5 45 179 50 174 49.5 171.5 46.5 169.5 43 165 41.5z"/><path class="start-car__shine" d="M106 44.5Q128 48.5 148 38.5M200 39Q210 39.5 219 41.200"/>' +
-      // Number
-      '<path class="start-car__number" d="M89 28.2l3.5-2.2-1.9 9.8M103 25.8C98.8 27.6 96.8 30.8 96.8 33.6 97 37 102.2 37 102.9 33.7 103.3 30.5 98.8 30 97.1 32.6"/>' +
+      '<path class="start-car__nose" d="M246 42.7L254 45C272 50 285 54.5 293 60 278 59.5 258 56 242 53.5z"/><path class="start-car__stripe" d="M79 48.5C87 53.5 96 55.8 108 56 131 56.3 150 54.5 164 49"/>' +
+      // Number, filled in by pickCar
+      '<g class="start-car__number" transform="translate(89 26.2) skewX(-11)"><path/><path transform="translate(9)"/></g>' +
       // Halo and mirror
-      '<path class="start-car__halo" d="M146 32C152 25.5 163 23.5 174 25.5 183 27.5 190 31.5 196 36.5M179 27.5l3.5 8"/><path class="start-car__body" d="M187 28.5h6q1.5 0 1.5 1.5v2.5H188z"/>' +
+      '<path class="start-car__halo" d="M146 32C152 25.5 163 23.5 174 25.5 183 27.5 190 31.5 196 36.5M179 27.5l3.5 8"/><path class="start-car__trim" d="M187 28.5h6q1.5 0 1.5 1.5v2.5H188z"/>' +
       // Front wing
-      '<path class="start-car__carbon" d="M250 61L293 58.5Q298 61 298 65V70H254z"/><path class="start-car__body" d="M279 60.5L293 58.5Q298 61 298 65V67z"/><path class="start-car__edge" d="M254 66H290"/>' +
+      '<path class="start-car__carbon" d="M250 61L293 58.5Q298 61 298 65V70H254z"/><path class="start-car__trim" d="M279 60.5L293 58.5Q298 61 298 65V67z"/><path class="start-car__edge" d="M254 66H290"/>' +
       '</g>' + wheel(58, ' start-car__wheel--back') + wheel(234, '') +
       '</svg>' + '</div>' + smoke('grid');
     document.body.appendChild(track);
@@ -96,6 +115,7 @@
   function rev(level) { track.style.setProperty('--rev', level); }
   function carWaits() {
     if (!track) buildCar();
+    pickCar();
     clearTimeout(clearTrack);
     track.className = 'start-track'; // back to the left, even if it was still racing away
     rev(1);

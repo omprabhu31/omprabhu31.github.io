@@ -40,25 +40,35 @@
   .is-ready & { transform: none; transition: transform 0.6s cubic-bezier(0.15, 0.7, 0.3, 1); }
   .is-racing & { transform: translateX(calc(50vw + 100%)); transition: transform 0.8s cubic-bezier(0.4, 0, 0.9, 0.55); }
 
+  // Each car's own colours; site.js picks the car
+  @each $name, $colours in $car-liveries {
+    &--#{$name} {
+      @each $part, $colour in $colours { --car-#{$part}: #{$colour}; }
+    }
+  }
+
   svg { display: block; width: 100%; overflow: visible; }
 
-  &__body { fill: $car-body; }
-  &__shade { fill: $car-shade; }
-  &__accent { fill: $car-accent; }
-  &__helmet { fill: $car-helmet; }
+  &__body { fill: var(--car-body); }
+  &__shade { fill: var(--car-shade); }
+  &__accent { fill: var(--car-cover); }
+  &__nose { fill: var(--car-nose); }
+  &__trim { fill: var(--car-trim); }
+  &__stripe { fill: none; stroke: var(--car-stripe); stroke-width: 2.2; stroke-linecap: round; }
+  &__helmet { fill: var(--car-helmet); }
   &__carbon { fill: $car-carbon; }
   &__edge { fill: none; stroke: $car-edge; stroke-width: 1; } // lines that show up on the carbon
-  &__spine { fill: none; stroke: $car-carbon; stroke-width: 1.3; stroke-linecap: round; } // keeps the white cover visible on a light page
+  &__spine { fill: none; stroke: var(--car-spine); stroke-width: 1.3; stroke-linecap: round; } // keeps a white cover visible on a light page
   &__fold { fill: none; stroke: $car-rim-spoke; stroke-width: 1.2; stroke-linecap: round; }
-  &__shine { fill: none; stroke: $car-shine; stroke-width: 1.4; stroke-linecap: round; }
-  &__number { fill: none; stroke: $car-body; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  &__shine { fill: none; stroke: var(--car-shine); stroke-width: 1.4; stroke-linecap: round; }
+  &__number { fill: none; stroke: var(--car-number); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   &__halo { fill: none; stroke: $car-carbon; stroke-width: 3; stroke-linecap: round; }
   &__shadow { fill: $lens-shadow; opacity: 0.35; }
   &__tyre { fill: $car-tyre; }
   &__band { fill: none; stroke: $car-tyre-ring; stroke-width: 1.6; stroke-dasharray: 27 15.7; }
   &__rim { fill: $car-rim; }
   &__spokes { stroke: $car-rim-spoke; stroke-width: 1.5; }
-  &__hub { fill: $car-body; }
+  &__hub { fill: var(--car-trim); }
 
   // Revving: --rev goes from 1 to 6 as the lights come on (set in site.js)
   &__chassis {
