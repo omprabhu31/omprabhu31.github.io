@@ -97,7 +97,7 @@
       '<path class="start-car__body" d="M62 37.5C76 34 90 35 102 40 118 46 130 43 143 34.5Q147 32.5 152 33.5L188 35C214 36.5 236 40 254 45 272 50 285 54.5 293 60 278 59.5 258 56 242 53.5L186 50.5 179 50C174 51 173 60 162 60.5H104C88 60 82 49 62 46z"/>' +
       '<path class="start-car__shade" d="M179 50C174 51 173 60 162 60.5H104C96 60 90 57 84.5 53.5 110 57.5 150 56 166 48.5zM179 50L186 50.5 242 53.5C258 56 278 59.5 293 60 276 54 250 50.5 232 49 212 47.5 196 47.5 181 46.5z"/>' +
       '<path class="start-car__carbon" d="M165 41.5Q174 39.5 181 40.5 183.5 45 179 50 174 49.5 171.5 46.5 169.5 43 165 41.5z"/><path class="start-car__shine" d="M106 44.5Q128 48.5 148 38.5M200 39Q210 39.5 219 41.200"/>' +
-      '<path class="start-car__nose" d="M246 42.7L254 45C272 50 285 54.5 293 60 278 59.5 258 56 242 53.5z"/><path class="start-car__stripe" d="M72 50.5C80 55 92 57 106 57 130 57.5 150 55.5 164 49"/>' +
+      '<path class="start-car__nose" d="M246 42.7L254 45C272 50 285 54.5 293 60 278 59.5 258 56 242 53.5z"/><path class="start-car__stripe" d="M79 48.5C87 53.5 96 55.8 108 56 131 56.3 150 54.5 164 49"/>' +
       // Number, filled in by pickCar
       '<g class="start-car__number" transform="translate(89 26.2) skewX(-11)"><path/><path transform="translate(9)"/></g>' +
       // Halo and mirror
