@@ -63,17 +63,19 @@ $lens-red-core: #ff7a5c !default;
 $lens-shadow: rgba(0, 0, 0, 0.6) !default;
 
 // The car waiting under the lights (includes/_start_car.scss), in Ferrari colours, the same in both themes
-$car-body: #dc0a14 !default;
-$car-shade: #a3060d !default;
-$car-accent: #fff !default;
-$car-helmet: #ffe100 !default;
+// The cars, one picked at random for each start. No team or sponsor logos.
+$car-liveries: (
+  ferrari: (body: #dc0a14, shade: #a3060d, shine: #ff5a55, cover: #fff, spine: #1c1e26, number: #dc0a14, nose: #dc0a14, stripe: transparent, trim: #dc0a14, helmet: #1f6fd6),
+  red-bull: (body: #22366f, shade: #16244d, shine: #5570b8, cover: #22366f, spine: #16244d, number: #fff, nose: #ffc906, stripe: #e0142c, trim: #e0142c, helmet: #f4f5f7),
+  mercedes: (body: #e3e7ea, shade: #a0a8b0, shine: #fff, cover: #262930, spine: #00a19b, number: #fff, nose: #e3e7ea, stripe: #00a19b, trim: #00a19b, helmet: #7b3fc4),
+  mclaren: (body: #ff8000, shade: #c75f00, shine: #ffb566, cover: #ff8000, spine: #c75f00, number: #1c1e26, nose: #ff8000, stripe: #35b5ee, trim: #35b5ee, helmet: #ffe100)
+) !default;
 $car-tyre-ring: #ffd400 !default; // yellow marks the medium tyres
 $car-carbon: #1c1e26 !default;
 $car-tyre: #111217 !default;
 $car-rim: #2b2e38 !default;
 $car-rim-spoke: #8b929e !default;
 $car-edge: #565c69 !default;
-$car-shine: #ff5a55 !default;
 $car-smoke: #eef1f4 !default;
 $start-backdrop: rgba(75, 80, 91, 0.5) !default; // the page dims to grey behind the lights and the car
 
